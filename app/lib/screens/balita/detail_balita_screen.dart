@@ -39,9 +39,9 @@ class DetailBalitaScreen extends ConsumerWidget {
               const ColoredBox(
                 color: Colors.white,
                 child: TabBar(tabs: [
-                  Tab(height: 56, child: TestId('tab-profil', child: Text('Profil'))),
-                  Tab(height: 56, child: TestId('tab-penimbangan', child: Text('Penimbangan'))),
-                  Tab(height: 56, child: TestId('tab-imunisasi', child: Text('Imunisasi'))),
+                  Tab(height: 56, child: TestId('tab-profil', child: FittedBox(fit: BoxFit.scaleDown, child: Text('Profil', maxLines: 1)))),
+                  Tab(height: 56, child: TestId('tab-penimbangan', child: FittedBox(fit: BoxFit.scaleDown, child: Text('Penimbangan', maxLines: 1)))),
+                  Tab(height: 56, child: TestId('tab-imunisasi', child: FittedBox(fit: BoxFit.scaleDown, child: Text('Imunisasi', maxLines: 1)))),
                 ]),
               ),
               Expanded(

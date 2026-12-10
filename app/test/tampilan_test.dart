@@ -75,7 +75,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  final rizkyId = () => data.semua.firstWhere((i) => i.balita.nama == 'Rizky Pratama').balita.id!;
+  int rizkyId() => data.semua.firstWhere((i) => i.balita.nama == 'Rizky Pratama').balita.id!;
   final layar = <String, Widget Function()>{
     'Beranda': () => const BerandaScreen(),
     'Daftar Balita': () => const DaftarBalitaScreen(),

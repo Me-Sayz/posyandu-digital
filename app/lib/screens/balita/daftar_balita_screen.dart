@@ -73,7 +73,13 @@ class _TabBalitaState extends ConsumerState<_TabBalita> {
               FilterBalita.rujukan => i.perluRujukan,
               FilterBalita.terlambat => i.adaImunisasiTerlambat,
             };
-          }).toList();
+          }).toList()
+            // Yang perlu perhatian tampil paling atas: rujukan, lalu imunisasi terlambat, lalu abjad.
+            ..sort((a, b) {
+              int prioritas(InfoBalita i) => i.perluRujukan ? 0 : (i.adaImunisasiTerlambat ? 1 : 2);
+              final p = prioritas(a).compareTo(prioritas(b));
+              return p != 0 ? p : a.balita.nama.toLowerCase().compareTo(b.balita.nama.toLowerCase());
+            });
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
             children: [

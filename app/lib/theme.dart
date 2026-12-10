@@ -125,6 +125,7 @@ ThemeData buatTema() {
       unselectedLabelColor: Warna.teks2,
       indicatorColor: Warna.primer,
       indicatorSize: TabBarIndicatorSize.tab,
+      labelPadding: EdgeInsets.symmetric(horizontal: 4),
       labelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
       unselectedLabelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
     ),
