@@ -9,8 +9,8 @@
   },
   "current": {
     "stage": "design",
-    "status": "running",
-    "message": "Layar jadwal-imunisasi dirender"
+    "status": "waiting_approval",
+    "message": "Menunggu persetujuan PRD & desain"
   },
   "stages": [
     {
@@ -24,7 +24,7 @@
     {
       "id": "design",
       "title": "PRD & Desain UI",
-      "status": "running",
+      "status": "waiting_approval",
       "progress": 95,
       "startedAt": "2026-12-10T17:19:00.727Z"
     },
@@ -75,5 +75,5 @@
   ],
   "tests": [],
   "issues": [],
-  "updatedAt": "2026-12-10T17:25:06.537Z"
+  "updatedAt": "2026-12-10T17:25:07.089Z"
 }
