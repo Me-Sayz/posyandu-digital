@@ -1,0 +1,72 @@
+# Tur semua layar + screenshot (untuk tab "Desain vs Hasil" di dashboard).
+# Jalankan: maestro --device emulator-5554 test .maestro/tour.yaml --test-output-dir .maestro/out
+appId: id.posyandu.posyandu_digital
+name: tour
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Posyandu Digital"
+    timeout: 20000
+- takeScreenshot: beranda
+
+# Modul 1
+- tapOn: { id: "menu-balita" }
+- takeScreenshot: daftar-balita
+- tapOn: { id: "tombol-tambah-balita" }
+- tapOn: { id: "isian-nama-balita" }
+- inputText: "Rizky Pratama"
+- hideKeyboard
+- tapOn: { id: "pilih-laki-laki" }
+- takeScreenshot: form-balita
+- back
+- tapOn: { id: "tab-orang-tua" }
+- takeScreenshot: daftar-orangtua
+- tapOn: { id: "tombol-tambah-orang-tua" }
+- takeScreenshot: form-orangtua
+- back
+- tapOn: { id: "tab-balita" }
+- scrollUntilVisible:
+    element: { id: "balita-rizky" }
+- tapOn: { id: "balita-rizky" }
+- takeScreenshot: detail-profil
+- tapOn: { id: "tab-penimbangan" }
+- takeScreenshot: detail-penimbangan
+- back
+- scrollUntilVisible:
+    element: { id: "balita-bima" }
+- tapOn: { id: "balita-bima" }
+- tapOn: { id: "tab-imunisasi" }
+- takeScreenshot: detail-imunisasi
+- tapOn: { id: "catat-2" }
+- takeScreenshot: dialog-imunisasi
+- tapOn: { id: "dialog-batal" }
+- back
+
+# Modul 2
+- tapOn: { id: "menu-timbang" }
+- takeScreenshot: timbang-bulan-ini
+- scrollUntilVisible:
+    element: { id: "balita-nadia" }
+- tapOn: { id: "balita-nadia" }
+- inputText: "10,1"
+- hideKeyboard
+- takeScreenshot: form-timbang
+- back
+- tapOn: { id: "menu-beranda" }
+- tapOn: { id: "kartu-rujukan" }
+- takeScreenshot: perlu-rujukan
+- back
+
+# Modul 3
+- tapOn: { id: "menu-imunisasi" }
+- takeScreenshot: pengingat-imunisasi
+- tapOn: { id: "tombol-jadwal" }
+- takeScreenshot: jadwal-imunisasi
+- back
+
+# Kelola Data
+- tapOn: { id: "menu-beranda" }
+- tapOn: { id: "tombol-kelola-data" }
+- takeScreenshot: kelola-data
+- back

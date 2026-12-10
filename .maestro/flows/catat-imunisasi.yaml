@@ -1,0 +1,27 @@
+# Alur 4 (Modul 3): catat imunisasi yang terlambat, lalu pastikan hilang dari Pengingat.
+# Data contoh: Bima (6 bulan) hanya punya HB-0, sehingga BCG terlambat.
+appId: id.posyandu.posyandu_digital
+name: catat-imunisasi
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Posyandu Digital"
+    timeout: 20000
+- tapOn: { id: "menu-imunisasi" }
+- assertVisible: "(?s).*Bima Saputra.*BCG, terlambat 5 bulan.*"
+- scrollUntilVisible:
+    element: { id: "pengingat-bima" }
+- tapOn: { id: "pengingat-bima" }
+# Langsung terbuka di tab Imunisasi
+- assertVisible: "(?s).*BCG.*Terlambat 5 bln.*"
+- tapOn: { id: "catat-2" }
+- assertVisible: "Catat imunisasi"
+- tapOn: { id: "tombol-simpan-imunisasi" }
+- assertVisible: "Tersimpan. BCG untuk Bima Saputra sudah dicatat."
+- assertVisible: "(?s).*BCG.*Sudah.*"
+- takeScreenshot: catat-imunisasi-sudah
+- back
+- assertNotVisible: "(?s).*BCG, terlambat.*"
+- assertVisible: "(?s).*Bima Saputra.*Polio 1, terlambat 5 bulan.*"
+- takeScreenshot: catat-imunisasi-pengingat

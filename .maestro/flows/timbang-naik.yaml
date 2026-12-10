@@ -1,0 +1,26 @@
+# Alur 2 (Modul 2): timbang balita sampai muncul status Naik (N).
+# Data contoh: Nadia terakhir ditimbang bulan lalu 9,8 kg dan belum ditimbang bulan ini.
+appId: id.posyandu.posyandu_digital
+name: timbang-naik
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Posyandu Digital"
+    timeout: 20000
+- tapOn: { id: "menu-timbang" }
+- scrollUntilVisible:
+    element: { id: "balita-nadia" }
+- tapOn: { id: "balita-nadia" }
+- tapOn: { id: "isian-berat" }
+- inputText: "10,1"
+# Pratinjau langsung sebelum disimpan
+- assertVisible: "(?s).*Bulan lalu 9,8 kg, naik 300 gram.*"
+- assertVisible: "(?s).*Naik \\(N\\).*"
+- takeScreenshot: timbang-naik-pratinjau
+- hideKeyboard
+- tapOn: { id: "tombol-simpan-timbang" }
+- assertVisible: "Tersimpan. Status: Naik"
+- scrollUntilVisible:
+    element: "(?s).*Nadia Zahra.*Sudah.*Naik.*"
+- takeScreenshot: timbang-naik-selesai

@@ -1,0 +1,30 @@
+# Alur 3 (Modul 2): T bulan lalu lalu T bulan ini -> Perlu Rujukan.
+# Data contoh: Kenzo riwayat B, N, T (bulan lalu 5,1 kg) dan belum ditimbang bulan ini.
+appId: id.posyandu.posyandu_digital
+name: rujukan-tt
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Posyandu Digital"
+    timeout: 20000
+- assertVisible: "(?s).*Perlu rujukan.*1 balita.*"
+- tapOn: { id: "menu-timbang" }
+- scrollUntilVisible:
+    element: { id: "balita-kenzo" }
+- tapOn: { id: "balita-kenzo" }
+- tapOn: { id: "isian-berat" }
+- inputText: "5,1"
+- assertVisible: "(?s).*Bulan lalu 5,1 kg, berat tetap.*"
+- assertVisible: "(?s).*Tidak Naik \\(T\\).*"
+- assertVisible: { id: "peringatan-rujukan" }
+- takeScreenshot: rujukan-tt-peringatan
+- hideKeyboard
+- tapOn: { id: "tombol-simpan-timbang" }
+- assertVisible: "Tersimpan. Status: Tidak Naik. Perlu Rujukan!"
+- tapOn: { id: "menu-beranda" }
+- assertVisible: "(?s).*Perlu rujukan.*2 balita.*"
+- tapOn: { id: "kartu-rujukan" }
+- assertVisible: { id: "rujukan-kenzo" }
+- assertVisible: { id: "rujukan-rizky" }
+- takeScreenshot: rujukan-tt-daftar

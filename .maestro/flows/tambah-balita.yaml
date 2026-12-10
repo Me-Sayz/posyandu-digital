@@ -1,0 +1,48 @@
+# Alur 1 (Modul 1): tambah orang tua, lalu tambah balitanya.
+appId: id.posyandu.posyandu_digital
+name: tambah-balita
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Posyandu Digital"
+    timeout: 20000
+- tapOn: { id: "menu-balita" }
+
+# Tambah orang tua
+- tapOn: { id: "tab-orang-tua" }
+- tapOn: { id: "tombol-tambah-orang-tua" }
+- tapOn: { id: "isian-nama-ibu" }
+- inputText: "Ratna Dewi"
+- tapOn: { id: "isian-nama-ayah" }
+- inputText: "Hendra Gunawan"
+- tapOn: { id: "isian-alamat" }
+- inputText: "Jl. Cempaka No. 7"
+- tapOn: { id: "isian-no-hp" }
+- inputText: "081211112222"
+- hideKeyboard
+- tapOn: { id: "tombol-simpan-orang-tua" }
+- assertVisible: "Data orang tua tersimpan."
+- assertVisible: { id: "ortu-ratna" }
+
+# Tambah balita untuk orang tua tersebut
+- tapOn: { id: "tab-balita" }
+# Tunggu pesan (8 detik) hilang supaya tombol tambah tidak sedang bergeser
+- extendedWaitUntil:
+    notVisible: "Data orang tua tersimpan."
+    timeout: 15000
+- tapOn: { id: "tombol-tambah-balita" }
+- tapOn: { id: "pilih-orang-tua" }
+- tapOn: "Ratna Dewi / Hendra Gunawan"
+- tapOn: { id: "isian-nama-balita" }
+- inputText: "Putri Ayu"
+- hideKeyboard
+- tapOn: { id: "pilih-perempuan" }
+- tapOn: { id: "pilih-tanggal-lahir" }
+- tapOn: "Pilih"
+- tapOn: { id: "tombol-simpan-balita" }
+- assertVisible:
+    id: "detail-nama"
+    text: "Putri Ayu"
+- assertVisible: "(?s).*Perempuan.*0 bulan.*Ibu Ratna Dewi.*"
+- takeScreenshot: tambah-balita-selesai
