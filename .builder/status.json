@@ -8,9 +8,10 @@
     "prompt": "Posyandu Digital: aplikasi kader posyandu untuk mencatat data balita & orang tua, penimbangan bulanan (status N/T/B, grafik, Perlu Rujukan), dan jadwal/pengingat imunisasi. Flutter + Riverpod + go_router + sqflite (offline). Android diuji, iOS siap kode. Tugas Kelompok 3 Pemrograman Mobile."
   },
   "current": {
-    "stage": "design",
-    "status": "waiting_approval",
-    "message": "Menunggu persetujuan PRD & desain"
+    "stage": "build",
+    "status": "running",
+    "message": "Logika bisnis + 21 unit test lulus",
+    "log": ".builder/logs/build-android.log"
   },
   "stages": [
     {
@@ -24,15 +25,17 @@
     {
       "id": "design",
       "title": "PRD & Desain UI",
-      "status": "waiting_approval",
-      "progress": 95,
-      "startedAt": "2026-12-10T17:19:00.727Z"
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-10T17:19:00.727Z",
+      "endedAt": "2026-12-10T17:29:41.563Z"
     },
     {
       "id": "build",
       "title": "Bangun Produk",
-      "status": "pending",
-      "progress": 0
+      "status": "running",
+      "progress": 12,
+      "startedAt": "2026-12-10T17:29:41.636Z"
     },
     {
       "id": "promo",
@@ -75,5 +78,5 @@
   ],
   "tests": [],
   "issues": [],
-  "updatedAt": "2026-12-10T17:25:07.089Z"
+  "updatedAt": "2026-12-10T17:33:13.940Z"
 }
