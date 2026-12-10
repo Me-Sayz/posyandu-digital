@@ -59,4 +59,4 @@ Tidak ada.
 README.md, docs/PRD.md, docs/IOS_SETUP.md, docs/LOOM_SCRIPT.md, promo/copy.md.
 
 ## Git
-Branch `main`, belum ada remote (tanyakan URL repo sebelum push).
+Branch `main`, remote `origin` = https://github.com/Me-Sayz/posyandu-digital (publik).
