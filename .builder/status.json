@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "Posyandu Digital",
+    "slug": "posyandu-digital",
+    "platforms": [
+      "android"
+    ],
+    "prompt": "Posyandu Digital: aplikasi kader posyandu untuk mencatat data balita & orang tua, penimbangan bulanan (status N/T/B, grafik, Perlu Rujukan), dan jadwal/pengingat imunisasi. Flutter + Riverpod + go_router + sqflite (offline). Android diuji, iOS siap kode. Tugas Kelompok 3 Pemrograman Mobile."
+  },
+  "current": {
+    "stage": "design",
+    "status": "running",
+    "message": "Layar jadwal-imunisasi dirender"
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "title": "Prompt & Brief",
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-10T17:18:39.132Z",
+      "endedAt": "2026-12-10T17:19:00.649Z"
+    },
+    {
+      "id": "design",
+      "title": "PRD & Desain UI",
+      "status": "running",
+      "progress": 95,
+      "startedAt": "2026-12-10T17:19:00.727Z"
+    },
+    {
+      "id": "build",
+      "title": "Bangun Produk",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "promo",
+      "title": "Bahan Promosi",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "test",
+      "title": "E2E Testing",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "fix",
+      "title": "Fix Issue",
+      "status": "pending",
+      "progress": 0
+    }
+  ],
+  "outputs": [
+    {
+      "type": "prd",
+      "title": "Brief",
+      "url": "docs/brief.md",
+      "at": "2026-12-10T17:19:00.572Z"
+    },
+    {
+      "type": "prd",
+      "title": "PRD",
+      "url": "docs/PRD.md",
+      "at": "2026-12-10T17:19:58.860Z"
+    },
+    {
+      "type": "design",
+      "title": "Desain UI (15 layar)",
+      "url": "design/",
+      "at": "2026-12-10T17:25:06.536Z"
+    }
+  ],
+  "tests": [],
+  "issues": [],
+  "updatedAt": "2026-12-10T17:25:06.537Z"
+}

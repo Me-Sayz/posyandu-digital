@@ -1,0 +1,17 @@
+[
+  {"id": "beranda", "title": "Beranda", "order": 1},
+  {"id": "daftar-balita", "title": "Daftar Balita", "order": 2},
+  {"id": "form-balita", "title": "Tambah/Edit Balita", "order": 3},
+  {"id": "daftar-orangtua", "title": "Daftar Orang Tua", "order": 4},
+  {"id": "form-orangtua", "title": "Tambah/Edit Orang Tua", "order": 5},
+  {"id": "detail-profil", "title": "Detail Balita: Profil", "order": 6},
+  {"id": "detail-penimbangan", "title": "Detail Balita: Penimbangan", "order": 7},
+  {"id": "detail-imunisasi", "title": "Detail Balita: Imunisasi", "order": 8},
+  {"id": "timbang-bulan-ini", "title": "Penimbangan Bulan Ini", "order": 9},
+  {"id": "form-timbang", "title": "Input Penimbangan", "order": 10},
+  {"id": "perlu-rujukan", "title": "Perlu Rujukan", "order": 11},
+  {"id": "dialog-imunisasi", "title": "Dialog Catat Imunisasi", "order": 12},
+  {"id": "pengingat-imunisasi", "title": "Pengingat Imunisasi", "order": 13},
+  {"id": "kelola-data", "title": "Kelola Data", "order": 14},
+  {"id": "jadwal-imunisasi", "title": "Jadwal Imunisasi", "order": 15}
+]

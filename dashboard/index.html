@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder Dashboard</title>
+<style>
+:root{--bg:#060b14;--panel:#0c1524;--panel2:#101d31;--line:#1b2d48;--text:#d8e6ff;--mute:#7d93b5;--neon:#38bdf8;--neon2:#22d3ee;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--pend:#475569}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--neon)}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;background:linear-gradient(180deg,#0b1830,#060b14)}
+header h1{margin:0;font-size:22px;color:#fff;text-shadow:0 0 12px rgba(56,189,248,.6)}
+.meta{color:var(--mute);font-size:12px}.prompt{max-width:720px;max-height:3.2em;overflow:hidden;color:var(--mute);font-size:12px;cursor:pointer}.prompt.open{max-height:none}
+.conn{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px}.dot{width:10px;height:10px;border-radius:50%;background:var(--err)}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+main{padding:16px 20px;display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 0 0 1px rgba(56,189,248,.04),0 8px 30px rgba(0,0,0,.35)}
+.panel h2{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--neon2)}
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.step .t{font-weight:600;font-size:13px}.step .s{font-size:11px;color:var(--mute)}
+.bar{height:6px;background:#0a1220;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pend)}
+.step.running{border-color:var(--neon)}.step.running .bar i{background:linear-gradient(90deg,var(--neon),var(--neon2),var(--neon));background-size:200% 100%;animation:mv 1.2s linear infinite}
+.step.done .bar i{background:var(--ok)}.step.done{border-color:rgba(52,211,153,.5)}
+.step.failed .bar i{background:var(--err)}.step.failed{border-color:var(--err)}
+.step.waiting_approval{border-color:var(--warn)}.step.waiting_approval .bar i{background:var(--warn)}
+.step.skipped{opacity:.55}
+@keyframes mv{to{background-position:-200% 0}}
+.banner{display:none;background:rgba(251,191,36,.12);border:1px solid var(--warn);color:var(--warn);padding:12px 16px;border-radius:10px;font-weight:600}
+.now{font-size:22px;color:#fff}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer}.tabs button.on{border-color:var(--neon);color:var(--neon)}
+.canvas{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px}
+.frame{flex:0 0 auto;text-align:center;cursor:zoom-in}.frame .lbl{font-size:12px;color:var(--mute);margin-bottom:6px}
+.frame .box{width:234px;height:506px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#fff}
+.frame iframe{width:390px;height:844px;border:0;transform:scale(.6);transform-origin:0 0;pointer-events:none}
+.cmp{display:grid;grid-template-columns:160px repeat(3,1fr);gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0}
+.cmp img{width:100%;max-width:220px;border-radius:12px;border:1px solid var(--line);background:#0a1220}
+.cmp .na{color:var(--mute);font-size:12px;padding:20px 0}
+.phone{width:260px;margin:auto;border:10px solid #111;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 0 20px rgba(56,189,248,.25)}.phone img{width:100%;display:block}
+pre.log{background:#02060d;color:#a7f3d0;font:12px/1.4 Consolas,monospace;height:300px;overflow:auto;padding:10px;border-radius:8px;margin:0;white-space:pre-wrap}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:13px}tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600}.pass,.fixed{background:rgba(52,211,153,.15);color:var(--ok)}.fail,.open,.wontfix{background:rgba(248,113,113,.15);color:var(--err)}.running,.fixing{background:rgba(56,189,248,.15);color:var(--neon)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}.card .ty{font-size:10px;text-transform:uppercase;color:var(--neon2);letter-spacing:.1em}.card img{width:100%;margin-top:6px;border-radius:6px}
+.tl{max-height:340px;overflow:auto;font-size:12px}.tl div{padding:4px 0;border-bottom:1px dashed var(--line)}.tl .error{color:var(--err)}.tl .warn{color:var(--warn)}.tl time{color:var(--mute);margin-right:8px}
+.md h1,.md h2,.md h3{color:#fff}.md table{margin:8px 0}.md code{background:#02060d;padding:1px 4px;border-radius:4px}.md pre{background:#02060d;padding:10px;border-radius:8px;overflow:auto}
+.commit{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}.commit b{color:var(--neon)}.commit .f{color:var(--mute);font-family:Consolas,monospace}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9}#zoom iframe{width:390px;height:844px;border:0;border-radius:20px;background:#fff;transform:scale(.95)}
+.hide{display:none!important}
+@media(max-width:1000px){.stepper{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="appName">Builder</h1><div class="meta" id="appMeta"></div></div>
+  <div class="prompt" id="prompt" title="Klik untuk membuka"></div>
+  <div class="conn"><span class="dot" id="dot"></span><span id="connTxt">offline</span></div>
+</header>
+<main>
+  <div class="banner" id="banner">⏳ Menunggu persetujuan kamu di chat</div>
+  <section class="panel"><h2>Pipeline</h2><div class="stepper" id="stepper"></div></section>
+  <section class="panel"><h2>Aktivitas sekarang</h2><div class="now" id="now">-</div></section>
+  <div class="grid2">
+    <section class="panel">
+      <div class="tabs" id="tabs">
+        <button data-t="design" class="on">Desain</button><button data-t="cmp">Desain vs Hasil</button><button data-t="prd">PRD</button>
+      </div>
+      <div id="t-design"><div class="canvas" id="canvas"></div></div>
+      <div id="t-cmp" class="hide"></div>
+      <div id="t-prd" class="hide md"></div>
+    </section>
+    <section class="panel" id="livePanel"><h2>Live view</h2><div id="live"></div></section>
+  </div>
+  <section class="panel"><h2>Log terminal <select id="logSel"></select></h2><pre class="log" id="log"></pre></section>
+  <div class="grid2">
+    <section class="panel"><h2>Hasil tes</h2><table id="tests"></table><div id="testDetail"></div></section>
+    <section class="panel"><h2>Issue</h2><div id="issues"></div></section>
+  </div>
+  <section class="panel"><h2>Hasil akhir</h2><div class="cards" id="outputs"></div></section>
+  <div class="grid2">
+    <section class="panel"><h2>Timeline</h2><div class="tl" id="timeline"></div></section>
+    <section class="panel"><h2>Commit</h2><div class="tl" id="git"></div></section>
+  </div>
+</main>
+<div id="zoom"></div>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null,logPath=null,userPickedLog=false,designVer=Date.now();
+const F=p=>'/files/'+p.split('/').map(encodeURIComponent).join('/');
+const dur=(a,b)=>{if(!a)return'';const ms=(b?new Date(b):new Date())-new Date(a);const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;return m?`${m}m ${s}d`:`${s}d`};
+const isUrl=u=>/^https?:/.test(u);const link=u=>isUrl(u)?u:F(u);
+
+async function loadStatus(){
+  const r=await fetch('/api/status').then(r=>r.json()).catch(()=>null);if(!r||!r.status)return;S=r.status;
+  const a=S.app;$('#appName').textContent=a.name;$('#appMeta').textContent=`${a.slug} · platform: ${a.platforms.join(' + ')} · update ${new Date(S.updatedAt).toLocaleTimeString('id-ID')}`;
+  $('#prompt').textContent=a.prompt;
+  $('#stepper').innerHTML=S.stages.map(s=>`<div class="step ${s.status}"><div class="t">${esc(s.title)}</div><div class="s">${s.status} · ${s.progress||0}% ${dur(s.startedAt,s.endedAt)?'· '+dur(s.startedAt,s.endedAt):''}</div><div class="bar"><i style="width:${s.status==='pending'?0:Math.max(s.progress||0,4)}%"></i></div></div>`).join('');
+  $('#banner').style.display=S.stages.some(s=>s.status==='waiting_approval')?'block':'none';
+  $('#now').textContent=S.current?.message||'-';
+  const sel=$('#logSel');const opts=r.logs||[];sel.innerHTML=opts.map(l=>`<option ${l===logPath?'selected':''}>${esc(l)}</option>`).join('');
+  if(!userPickedLog&&S.current?.log)logPath=S.current.log;if(!logPath&&opts.length)logPath=opts[opts.length-1];if(logPath)sel.value=logPath;
+  $('#tests').innerHTML='<tr><th>Flow</th><th>Platform</th><th>Status</th><th>Waktu</th></tr>'+S.tests.map((t,i)=>`<tr class="click" data-i="${i}"><td>${esc(t.flow)}</td><td>${esc(t.platform)}</td><td><span class="pill ${t.status}">${t.status}</span></td><td>${new Date(t.at).toLocaleTimeString('id-ID')}</td></tr>`).join('');
+  $('#tests').querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>{const t=S.tests[tr.dataset.i];$('#testDetail').innerHTML=`${t.screenshot?`<img style="max-width:220px;margin-top:8px;border-radius:10px" src="${F(t.screenshot)}?v=${Date.now()}">`:''} ${t.log?`<p><a href="${F(t.log)}" target="_blank">Buka log</a></p>`:''}`});
+  $('#issues').innerHTML=S.issues.length?S.issues.map(i=>`<div class="card" style="margin-bottom:8px"><b>${esc(i.id)}</b> <span class="pill ${i.status}">${i.status}</span> ${esc(i.title)}<div class="meta">${esc(i.flow)}</div>${i.attempts.map(a=>`<div class="meta">#${a.n} <span class="pill ${a.result}">${a.result}</span> ${esc(a.summary)}</div>`).join('')}</div>`).join(''):'<div class="meta">Belum ada issue.</div>';
+  $('#outputs').innerHTML=S.outputs.map(o=>{const u=link(o.url);const img=/\.png$/i.test(o.url)?`<img src="${u}?v=${Date.now()}">`:'';const served=isUrl(o.url)||/^(design|promo|docs|\.builder)\//.test(o.url);return`<div class="card"><div class="ty">${esc(o.type)}</div><b>${esc(o.title)}</b><div class="meta">${served?`<a href="${u}" target="_blank">${esc(o.url)}</a>`:esc(o.url)}</div>${img}</div>`}).join('')||'<div class="meta">Belum ada hasil.</div>';
+  $('#timeline').innerHTML=r.events.slice().reverse().map(e=>`<div class="${e.level}"><time>${new Date(e.t).toLocaleString('id-ID')}</time>[${esc(e.stage)}] ${esc(e.msg)}</div>`).join('');
+}
+async function loadLog(){if(!logPath)return;const r=await fetch('/api/log?path='+encodeURIComponent(logPath)+'&lines=300').then(r=>r.json()).catch(()=>null);if(!r||!r.lines)return;const el=$('#log');const atEnd=el.scrollTop+el.clientHeight>=el.scrollHeight-20;el.textContent=r.lines.join('\n');if(atEnd)el.scrollTop=el.scrollHeight}
+$('#logSel').onchange=e=>{logPath=e.target.value;userPickedLog=true;loadLog()};
+let screens=[];
+async function loadDesign(){
+  screens=await fetch(F('design/index.json')+'?v='+Date.now()).then(r=>r.json()).catch(()=>[]);screens.sort((a,b)=>a.order-b.order);designVer=Date.now();
+  $('#canvas').innerHTML=screens.map(s=>`<div class="frame" data-id="${esc(s.id)}"><div class="lbl">${s.order}. ${esc(s.title)}</div><div class="box"><iframe src="${F('design/screens/'+s.id+'.html')}?v=${designVer}"></iframe></div></div>`).join('')||'<div class="meta">Belum ada desain.</div>';
+  $('#canvas').querySelectorAll('.frame').forEach(f=>f.onclick=()=>{const z=$('#zoom');z.innerHTML=`<iframe src="${F('design/screens/'+f.dataset.id+'.html')}?v=${designVer}"></iframe>`;z.style.display='flex'});
+  loadCmp();
+}
+$('#zoom').onclick=()=>{$('#zoom').style.display='none'};
+function loadCmp(){const plats=S?.app.platforms||['android'];$('#t-cmp').innerHTML=`<div class="cmp"><b>Layar</b><b>Desain</b>${plats.map(p=>`<b>${p}</b>`).join('')}</div>`+screens.map(s=>`<div class="cmp"><div>${esc(s.title)}</div><img src="${F('design/png/'+s.id+'.png')}?v=${designVer}" onerror="this.outerHTML='<div class=na>PNG belum ada</div>'">${plats.map(p=>`<img src="${F('.builder/artifacts/build/'+p+'/'+s.id+'.png')}?v=${Date.now()}" onerror="this.outerHTML='<div class=na>belum ada</div>'">`).join('')}</div>`).join('')}
+function md(t){const lines=t.split(/\r?\n/);let h='',inCode=false,list=null,tbl=[];const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  const flushT=()=>{if(!tbl.length)return;const rows=tbl.filter(r=>!/^\s*\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\s*\||\|\s*$/g,'').split('|'));h+='<table>'+rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${inl(c.trim())}</td>`:`<th>${inl(c.trim())}</th>`).join('')+'</tr>').join('')+'</table>';tbl=[]};
+  const flushL=()=>{if(list){h+=`</${list}>`;list=null}};
+  for(const l of lines){if(l.startsWith('```')){flushL();flushT();h+=inCode?'</pre>':'<pre>';inCode=!inCode;continue}if(inCode){h+=esc(l)+'\n';continue}
+    if(/^\s*\|/.test(l)){flushL();tbl.push(l);continue}flushT();
+    let m;if(m=l.match(/^(#{1,4})\s+(.*)/)){flushL();h+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`}
+    else if(m=l.match(/^\s*[-*]\s+(.*)/)){if(list!=='ul'){flushL();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`}
+    else if(m=l.match(/^\s*\d+\.\s+(.*)/)){if(list!=='ol'){flushL();h+='<ol>';list='ol'}h+=`<li>${inl(m[1])}</li>`}
+    else if(l.trim()){flushL();h+=`<p>${inl(l)}</p>`}else flushL()}
+  flushL();flushT();return h}
+async function loadPrd(){const t=await fetch(F('docs/PRD.md')+'?v='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'');$('#t-prd').innerHTML=t?md(t):'<div class="meta">PRD belum ada.</div>'}
+async function loadGit(){const r=await fetch('/api/git').then(r=>r.json()).catch(()=>({commits:[]}));$('#git').innerHTML=r.commits.map(c=>`<div class="commit"><b>${c.hash}</b> ${esc(c.subject)}<div class="meta">${esc(c.date)}</div><div class="f">${c.files.map(esc).join('<br>')}</div></div>`).join('')||'<div class="meta">Belum ada commit.</div>'}
+function live(){const plats=S?.app.platforms||['android'];let any=false;const html=plats.map(p=>`<div style="text-align:center"><div class="meta">${p}</div><div class="phone"><img data-p="${p}" src="${F('.builder/artifacts/live/'+p+'.png')}?v=${Date.now()}" onerror="this.closest('div[style]').remove()"></div></div>`).join('');$('#live').innerHTML=html;}
+function refreshLive(){const imgs=document.querySelectorAll('#live img');if(!imgs.length){live();setTimeout(()=>{$('#livePanel').classList.toggle('hide',!document.querySelector('#live img'))},800);return}imgs.forEach(i=>{const n=new Image();n.onload=()=>{i.src=n.src};n.src=F('.builder/artifacts/live/'+i.dataset.p+'.png')+'?v='+Date.now()})}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['design','cmp','prd'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));if(b.dataset.t==='cmp')loadCmp()});
+$('#prompt').onclick=()=>$('#prompt').classList.toggle('open');
+async function all(){await loadStatus();loadLog();loadDesign();loadPrd();loadGit()}
+all();setInterval(refreshLive,3000);setInterval(()=>{loadStatus();loadLog()},1000*5);
+let poll=null;function connect(){const es=new EventSource('/events');es.onopen=()=>{$('#dot').classList.add('on');$('#connTxt').textContent='live';clearInterval(poll);poll=null};
+  es.addEventListener('update',e=>{const a=JSON.parse(e.data);if(a.includes('status')){loadStatus();loadGit()}if(a.includes('log'))loadLog();if(a.includes('design'))loadDesign();if(a.includes('docs'))loadPrd();if(a.includes('promo'))loadStatus()});
+  es.onerror=()=>{$('#dot').classList.remove('on');$('#connTxt').textContent='polling';if(!poll)poll=setInterval(()=>{loadStatus();loadLog()},3000)}}
+connect();
+</script>
+</body>
+</html>

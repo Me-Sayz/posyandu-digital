@@ -1,0 +1,26 @@
+{"t":"2026-12-10T17:18:39.058Z","stage":"intake","level":"info","msg":"Project Posyandu Digital dibuat (android)"}
+{"t":"2026-12-10T17:18:39.133Z","stage":"intake","level":"info","msg":"Tahap 0: setup lingkungan Windows"}
+{"t":"2026-12-10T17:18:39.207Z","stage":"intake","level":"info","msg":"Cek lingkungan: Flutter 3.47.7, Android SDK (build-tools 37, android-36, lisensi ada), AVD Pixel_8 + WHPX, Java 21, Node 24, Chrome OK. cmdline-tools tidak ada (tidak wajib)."}
+{"t":"2026-12-10T17:18:39.282Z","stage":"intake","level":"info","msg":"pm2 7.1.4 dipasang (npm -g). Maestro 2.13.0 dipasang di %USERPROFILE%/.maestro. iOS dilewati (tidak ada Mac)."}
+{"t":"2026-12-10T17:19:00.572Z","stage":"intake","level":"info","msg":"Hasil baru: Brief"}
+{"t":"2026-12-10T17:19:00.650Z","stage":"intake","level":"info","msg":"Brief selesai (platform: Android, iOS siap kode)"}
+{"t":"2026-12-10T17:19:00.727Z","stage":"design","level":"info","msg":"Menulis PRD"}
+{"t":"2026-12-10T17:19:58.862Z","stage":"design","level":"info","msg":"Hasil baru: PRD"}
+{"t":"2026-12-10T17:19:58.948Z","stage":"design","level":"info","msg":"PRD selesai, menulis token desain"}
+{"t":"2026-12-10T17:21:38.859Z","stage":"design","level":"info","msg":"Layar Beranda & Daftar Balita selesai"}
+{"t":"2026-12-10T17:23:23.118Z","stage":"design","level":"info","msg":"Layar beranda dirender"}
+{"t":"2026-12-10T17:23:25.797Z","stage":"design","level":"info","msg":"Layar daftar-balita dirender"}
+{"t":"2026-12-10T17:23:27.554Z","stage":"design","level":"info","msg":"Layar form-balita dirender"}
+{"t":"2026-12-10T17:23:30.208Z","stage":"design","level":"info","msg":"Layar daftar-orangtua dirender"}
+{"t":"2026-12-10T17:23:31.967Z","stage":"design","level":"info","msg":"Layar form-orangtua dirender"}
+{"t":"2026-12-10T17:23:34.050Z","stage":"design","level":"info","msg":"Layar detail-profil dirender"}
+{"t":"2026-12-10T17:23:37.984Z","stage":"design","level":"info","msg":"Layar detail-penimbangan dirender"}
+{"t":"2026-12-10T17:23:40.702Z","stage":"design","level":"info","msg":"Layar detail-imunisasi dirender"}
+{"t":"2026-12-10T17:23:42.880Z","stage":"design","level":"info","msg":"Layar timbang-bulan-ini dirender"}
+{"t":"2026-12-10T17:23:45.917Z","stage":"design","level":"info","msg":"Layar form-timbang dirender"}
+{"t":"2026-12-10T17:23:48.050Z","stage":"design","level":"info","msg":"Layar perlu-rujukan dirender"}
+{"t":"2026-12-10T17:23:50.365Z","stage":"design","level":"info","msg":"Layar dialog-imunisasi dirender"}
+{"t":"2026-12-10T17:23:54.049Z","stage":"design","level":"info","msg":"Layar pengingat-imunisasi dirender"}
+{"t":"2026-12-10T17:23:57.291Z","stage":"design","level":"info","msg":"Layar kelola-data dirender"}
+{"t":"2026-12-10T17:23:59.423Z","stage":"design","level":"info","msg":"Layar jadwal-imunisasi dirender"}
+{"t":"2026-12-10T17:25:06.537Z","stage":"design","level":"info","msg":"Hasil baru: Desain UI (15 layar)"}
