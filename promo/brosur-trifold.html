@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Brosur Trifold - Posyandu Digital</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="promo.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  html, body { width: 297mm; height: auto; overflow: visible; background: #fff; }
+  .lembar { width: 297mm; height: 210mm; display: grid; grid-template-columns: repeat(3, 99mm); overflow: hidden; page-break-after: always; break-after: page; }
+  .lembar:last-child { page-break-after: auto; break-after: auto; }
+  .panel { height: 210mm; padding: 11mm 9mm; position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); }
+  .panel + .panel { border-left: .3mm dashed #d4dedb; }
+  h2 { font-size: 19pt; line-height: 1.12; font-weight: 900; color: var(--primary-dark); }
+  h3 { font-size: 12.5pt; font-weight: 700; margin-top: 4mm; }
+  p, li { font-size: 10.5pt; line-height: 1.42; color: var(--text-2); }
+  p { margin-top: 2.5mm; }
+  .nomor { display: inline-flex; width: 9mm; height: 9mm; border-radius: 50%; background: var(--primary); color: #fff;
+    font-weight: 900; font-size: 13pt; align-items: center; justify-content: center; margin-bottom: 3mm; }
+  .hp-kecil { width: 44mm; margin: auto auto 0; }
+  .kutip { margin-top: 3.5mm; background: #fff; border-left: 1.2mm solid var(--ok); border-radius: 2mm; padding: 2.5mm 3.5mm;
+    font-size: 10.5pt; line-height: 1.35; color: var(--text); }
+  .kutip.danger { border-color: var(--danger); }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 3mm; }
+  .chips .chip { font-size: 9pt; }
+  .chip.muted { background: var(--muted-bg); color: var(--muted); }
+  /* Sampul depan */
+  .sampul { background: var(--primary); color: #fff; }
+  .sampul .merek { display: flex; align-items: center; gap: 2.5mm; font-weight: 700; font-size: 13pt; }
+  .sampul .merek .logo { width: 9mm; font-size: 6mm; }
+  .sampul h1 { font-size: 27pt; line-height: 1.05; font-weight: 900; margin-top: 7mm; }
+  .sampul .sub { color: #E6FFFA; margin-top: 3mm; font-size: 11pt; }
+  .sampul .hp-besar { width: 50mm; margin: auto auto 0; transform: rotate(-3deg); }
+  .sampul .kaki { margin-top: 6mm; font-size: 9pt; color: #CCFBF1; text-align: center; }
+  /* Daftar fitur */
+  ul.fitur { list-style: none; margin-top: 3mm; display: flex; flex-direction: column; gap: 2.6mm; }
+  ul.fitur li { display: flex; gap: 2.8mm; align-items: flex-start; }
+  ul.fitur .ms { color: var(--primary); font-size: 6mm; flex: none; }
+  ul.fitur b { color: var(--text); display: block; font-size: 11pt; }
+  /* Panel belakang */
+  .belakang { background: var(--primary-dark); color: #fff; }
+  .belakang h2 { color: #fff; }
+  .belakang p, .belakang li { color: #CCFBF1; }
+  .langkah { margin-top: 4mm; display: flex; flex-direction: column; gap: 3mm; }
+  .langkah > div { display: flex; gap: 2.8mm; align-items: flex-start; font-size: 10.5pt; line-height: 1.38; color: #E6FFFA; }
+  .langkah b.n { flex: none; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: #fff; color: var(--primary-dark);
+    display: flex; align-items: center; justify-content: center; font-size: 10pt; }
+  .catatan { margin-top: auto; background: rgba(255,255,255,.1); border-radius: 3mm; padding: 3mm 3.5mm; font-size: 9pt; line-height: 1.4; color: #CCFBF1; }
+  .tim { margin-top: 4mm; font-size: 9pt; line-height: 1.45; color: #E6FFFA; }
+  .tim b { color: #fff; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- LEMBAR 1 (luar): lipatan dalam | belakang | sampul depan -->
+<div class="lembar">
+  <div class="panel">
+    <h2>Semua catatan posyandu, di satu HP</h2>
+    <p>Tidak perlu lagi membolak-balik buku besar. Data tersimpan rapi dan mudah dicari.</p>
+    <ul class="fitur">
+      <li><span class="ms">family_restroom</span><div><b>Data balita &amp; orang tua</b><p style="margin:0">Cari nama dengan cepat. Satu orang tua bisa punya beberapa anak.</p></div></li>
+      <li><span class="ms">monitoring</span><div><b>Grafik berat badan</b><p style="margin:0">Titik hijau Naik, titik merah Tidak Naik.</p></div></li>
+      <li><span class="ms">vaccines</span><div><b>Jadwal imunisasi</b><p style="margin:0">Status Sudah, Belum waktunya, Jatuh tempo, dan Terlambat.</p></div></li>
+      <li><span class="ms">cloud_upload</span><div><b>Cadangkan &amp; pulihkan</b><p style="margin:0">Kirim cadangan ke Google Drive atau WhatsApp. Ada cadangan otomatis sebelum memulihkan.</p></div></li>
+    </ul>
+    <div class="hp-kecil" style="width:34mm"><div class="hp"><img src="img/daftar-balita.png" alt=""></div></div>
+  </div>
+
+  <div class="panel belakang">
+    <h2>Cara mulai memakai</h2>
+    <div class="langkah">
+      <div><b class="n">1</b><span>Minta file aplikasi (APK) ke koordinator kader.</span></div>
+      <div><b class="n">2</b><span>Buka file di HP Android, lalu pilih <b>Pasang</b>.</span></div>
+      <div><b class="n">3</b><span>Tambahkan orang tua dan balita di menu <b>Balita</b>.</span></div>
+      <div><b class="n">4</b><span>Saat posyandu, buka <b>Timbang</b> dan ketik beratnya.</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip" style="background:rgba(255,255,255,.14);color:#fff"><span class="ms">wifi_off</span>Tanpa internet</span>
+      <span class="chip" style="background:rgba(255,255,255,.14);color:#fff"><span class="ms">no_accounts</span>Tanpa akun</span>
+      <span class="chip" style="background:rgba(255,255,255,.14);color:#fff"><span class="ms">payments</span>Gratis</span>
+    </div>
+    <div class="catatan"><b>Catatan:</b> status Naik/Tidak Naik memakai aturan sederhana (naik minimal 200 gram). Aplikasi ini membantu pencatatan dan bukan pengganti penilaian petugas kesehatan.</div>
+    <div class="tim"><b>Kelompok 3 · Kesehatan</b><br>Pemrograman Mobile<br>Surya Adi Prayoga · Gusti Ngurah Fajar Aditya Darma Putra · Moch. Gilang Romadhon</div>
+  </div>
+
+  <div class="panel sampul">
+    <div class="merek"><span class="logo ms">health_and_safety</span>Posyandu Digital</div>
+    <h1>Timbang,<br>catat,<br>langsung tahu.</h1>
+    <p class="sub">Buku KMS di saku Ibu Kader: data balita, timbang bulanan, dan imunisasi dalam satu aplikasi.</p>
+    <div class="hp-besar"><div class="hp"><img src="img/beranda.png" alt=""></div></div>
+    <div class="kaki">Untuk HP Android · Tanpa internet · Gratis</div>
+  </div>
+</div>
+
+<!-- LEMBAR 2 (dalam): tiga manfaat utama -->
+<div class="lembar">
+  <div class="panel">
+    <span class="nomor">1</span>
+    <h2>Status timbang langsung muncul</h2>
+    <p>Ketik berat seperti angka di dacin, misalnya <b>8,3</b>. Aplikasi langsung membandingkan dengan bulan lalu.</p>
+    <div class="kutip">Bulan lalu 8,0 kg, naik 300 gram<br><span class="chip ok" style="margin-top:1.5mm;font-size:10pt"><span class="ms">trending_up</span>Naik (N)</span></div>
+    <div class="chips">
+      <span class="chip ok">N · Naik</span><span class="chip warn">T · Tidak Naik</span><span class="chip muted">B · Baru</span>
+    </div>
+    <div class="hp-kecil"><div class="hp"><img src="img/form-timbang.png" alt=""></div></div>
+  </div>
+
+  <div class="panel">
+    <span class="nomor">2</span>
+    <h2>Tidak ada balita yang terlewat</h2>
+    <p>Halaman depan menunjukkan siapa yang <b>Perlu Rujukan</b> (dua kali tidak naik berturut-turut), siapa yang <b>imunisasinya terlambat</b>, dan siapa yang <b>belum ditimbang</b> bulan ini.</p>
+    <div class="kutip danger">Balita dengan status T dua bulan berturut-turut otomatis masuk daftar <b>Perlu Rujukan</b>.</div>
+    <div class="hp-kecil"><div class="hp"><img src="img/perlu-rujukan.png" alt=""></div></div>
+  </div>
+
+  <div class="panel">
+    <span class="nomor">3</span>
+    <h2>Mudah dibaca, mudah dipakai</h2>
+    <p>Huruf besar dan tombol besar. Status selalu ditulis dengan kata, warna, dan ikon, jadi tidak perlu menebak.</p>
+    <p>Data tersimpan di HP dan tetap jalan tanpa sinyal. Cadangan bisa dikirim ke Google Drive atau WhatsApp.</p>
+    <div class="hp-kecil"><div class="hp"><img src="img/pengingat-imunisasi.png" alt=""></div></div>
+  </div>
+</div>
+
+</body>
+</html>

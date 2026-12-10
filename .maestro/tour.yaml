@@ -6,7 +6,7 @@ name: tour
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "Posyandu Digital"
+    visible: { id: "kartu-rujukan" }
     timeout: 20000
 - takeScreenshot: beranda
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Flyer A5 - Posyandu Digital</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="promo.css">
+<style>
+  @page { size: A5; margin: 0; }
+  html, body { width: 148mm; height: 210mm; }
+  .halaman { width: 148mm; height: 210mm; overflow: hidden; position: relative; background: var(--bg); display: flex; flex-direction: column; }
+  .atas { background: var(--primary); color: #fff; padding: 8mm 9mm 18mm; position: relative; }
+  .atas::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -14mm; height: 28mm; background: var(--bg); border-radius: 50% 50% 0 0; }
+  .merek { display: flex; align-items: center; gap: 3mm; font-size: 15pt; font-weight: 700; }
+  .merek .logo { width: 10mm; font-size: 7mm; }
+  h1 { font-size: 28pt; line-height: 1.05; font-weight: 900; margin-top: 5mm; letter-spacing: -.5px; }
+  .sub { font-size: 12.5pt; line-height: 1.35; margin-top: 3mm; color: #E6FFFA; max-width: 82mm; }
+  .hp-wrap { position: absolute; right: 7mm; top: 20mm; width: 46mm; z-index: 3; transform: rotate(3deg); }
+  .isi { padding: 2mm 9mm 0; position: relative; z-index: 2; flex: 1; }
+  .manfaat { display: flex; flex-direction: column; gap: 3.4mm; width: 82mm; }
+  .m { display: flex; gap: 3.5mm; align-items: flex-start; }
+  .m .ikon-bulat { width: 11mm; height: 11mm; font-size: 7mm; }
+  .m b { display: block; font-size: 13pt; line-height: 1.2; }
+  .m .ikon-bulat .ms { color: #fff; font-size: 7mm; margin: 0; }
+  .m div > span { display: block; font-size: 10.5pt; line-height: 1.35; color: var(--text-2); margin-top: .8mm; }
+  .contoh { margin-top: 5mm; background: #fff; border: 1.5px solid var(--ok); border-radius: 4mm; padding: 3.5mm 4mm; display: flex; align-items: center; gap: 3mm; }
+  .contoh .angka { font-size: 22pt; font-weight: 900; }
+  .contoh .teks { font-size: 10.5pt; color: var(--text-2); line-height: 1.3; }
+  .contoh .chip { font-size: 12pt; margin-left: auto; }
+  .bawah { background: var(--primary-dark); color: #fff; padding: 5.5mm 9mm; display: flex; align-items: center; gap: 4mm; }
+  .bawah b { font-size: 14pt; display: block; line-height: 1.2; }
+  .bawah span { font-size: 10pt; color: #CCFBF1; display: block; margin-top: 1mm; }
+  .bawah .ms { font-size: 11mm; }
+  .label { display: flex; gap: 2mm; flex-wrap: wrap; margin-top: 4mm; }
+  .label .chip { font-size: 9.5pt; background: var(--primary-soft); color: var(--primary-dark); }
+</style>
+</head>
+<body>
+<div class="halaman">
+  <div class="atas">
+    <div class="merek"><span class="logo ms">health_and_safety</span>Posyandu Digital</div>
+    <h1>Timbang,<br>catat,<br>langsung tahu.</h1>
+    <p class="sub">Aplikasi HP untuk Ibu Kader: data balita, timbang bulanan, dan imunisasi dalam satu tempat.</p>
+  </div>
+  <div class="hp-wrap"><div class="hp"><img src="img/form-timbang.png" alt=""></div></div>
+
+  <div class="isi">
+    <div class="manfaat">
+      <div class="m"><div class="ikon-bulat" style="background:var(--ok)"><span class="ms">trending_up</span></div>
+        <div><b>Status langsung muncul</b><span>Ketik berat seperti di dacin. Naik atau Tidak Naik langsung terlihat.</span></div></div>
+      <div class="m"><div class="ikon-bulat" style="background:var(--danger)"><span class="ms">medical_services</span></div>
+        <div><b>Tidak ada yang terlewat</b><span>Balita perlu rujukan dan imunisasi terlambat tampil di halaman depan.</span></div></div>
+      <div class="m"><div class="ikon-bulat" style="background:var(--primary)"><span class="ms">visibility</span></div>
+        <div><b>Huruf besar, mudah dibaca</b><span>Tombol besar, status selalu ditulis dengan kata dan warna.</span></div></div>
+    </div>
+
+    <div class="contoh">
+      <div class="angka">8,3 kg</div>
+      <div class="teks">Bulan lalu 8,0 kg<br>naik 300 gram</div>
+      <div class="chip ok"><span class="ms">trending_up</span>Naik (N)</div>
+    </div>
+
+    <div class="label">
+      <span class="chip"><span class="ms">wifi_off</span>Tanpa internet</span>
+      <span class="chip"><span class="ms">no_accounts</span>Tanpa akun</span>
+      <span class="chip"><span class="ms">cloud_upload</span>Bisa dicadangkan</span>
+    </div>
+  </div>
+
+  <div class="bawah">
+    <span class="ms">install_mobile</span>
+    <div><b>Pasang di HP Android Ibu sekarang</b><span>Minta file aplikasinya ke koordinator kader · Kelompok 3 Kesehatan</span></div>
+  </div>
+</div>
+</body>
+</html>

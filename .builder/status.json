@@ -8,10 +8,10 @@
     "prompt": "Posyandu Digital: aplikasi kader posyandu untuk mencatat data balita & orang tua, penimbangan bulanan (status N/T/B, grafik, Perlu Rujukan), dan jadwal/pengingat imunisasi. Flutter + Riverpod + go_router + sqflite (offline). Android diuji, iOS siap kode. Tugas Kelompok 3 Pemrograman Mobile."
   },
   "current": {
-    "stage": "build",
-    "status": "running",
-    "message": "Logika bisnis + 21 unit test lulus",
-    "log": ".builder/logs/build-android.log"
+    "stage": "fix",
+    "status": "skipped",
+    "message": "Fix Issue: skipped",
+    "log": ".builder/logs/test-android-timbang-naik.log"
   },
   "stages": [
     {
@@ -33,27 +33,33 @@
     {
       "id": "build",
       "title": "Bangun Produk",
-      "status": "running",
-      "progress": 12,
-      "startedAt": "2026-12-10T17:29:41.636Z"
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-10T17:29:41.636Z",
+      "endedAt": "2026-12-10T18:23:06.775Z"
     },
     {
       "id": "promo",
       "title": "Bahan Promosi",
-      "status": "pending",
-      "progress": 0
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-10T18:23:06.922Z",
+      "endedAt": "2026-12-10T18:31:13.454Z"
     },
     {
       "id": "test",
       "title": "E2E Testing",
-      "status": "pending",
-      "progress": 0
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-10T18:31:13.529Z",
+      "endedAt": "2026-12-10T18:34:08.475Z"
     },
     {
       "id": "fix",
       "title": "Fix Issue",
-      "status": "pending",
-      "progress": 0
+      "status": "skipped",
+      "progress": null,
+      "endedAt": "2026-12-10T18:34:08.555Z"
     }
   ],
   "outputs": [
@@ -74,9 +80,88 @@
       "title": "Desain UI (15 layar)",
       "url": "design/",
       "at": "2026-12-10T17:25:06.536Z"
+    },
+    {
+      "type": "app",
+      "title": "APK Android (release)",
+      "url": "dist/posyandu-digital-1.0.0-release.apk",
+      "at": "2026-12-10T18:21:39.737Z"
+    },
+    {
+      "type": "app",
+      "title": "APK Android (debug, diuji di emulator)",
+      "url": "dist/posyandu-digital-1.0.0-debug.apk",
+      "at": "2026-12-10T18:21:39.837Z"
+    },
+    {
+      "type": "promo",
+      "title": "Copy promosi",
+      "url": "promo/copy.md",
+      "at": "2026-12-10T18:31:13.148Z"
+    },
+    {
+      "type": "promo",
+      "title": "Flyer A5 (PDF)",
+      "url": "promo/out/flyer-a5.pdf",
+      "at": "2026-12-10T18:31:13.226Z"
+    },
+    {
+      "type": "promo",
+      "title": "Brosur trifold (PDF)",
+      "url": "promo/out/brosur-trifold.pdf",
+      "at": "2026-12-10T18:31:13.301Z"
+    },
+    {
+      "type": "promo",
+      "title": "Post media sosial 1080",
+      "url": "promo/out/post-1080.png",
+      "at": "2026-12-10T18:31:13.378Z"
+    },
+    {
+      "type": "report",
+      "title": "Laporan akhir",
+      "url": "docs/STATUS.md",
+      "at": "2026-12-10T18:34:30.100Z"
     }
   ],
-  "tests": [],
+  "tests": [
+    {
+      "id": "tambah-balita@android",
+      "flow": "tambah-balita",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/tambah-balita/2026-12-11_023215/tambah-balita/takeScreenshot/tambah-balita-selesai.png",
+      "log": ".builder/logs/test-android-tambah-balita.log",
+      "at": "2026-12-10T18:33:29.333Z"
+    },
+    {
+      "id": "timbang-naik@android",
+      "flow": "timbang-naik",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/timbang-naik/2026-12-11_023331/timbang-naik/takeScreenshot/timbang-naik-selesai.png",
+      "log": ".builder/logs/test-android-timbang-naik.log",
+      "at": "2026-12-10T18:34:01.818Z"
+    },
+    {
+      "id": "rujukan-tt@android",
+      "flow": "rujukan-tt",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/rujukan-tt/2026-12-11_023143/rujukan-tt/takeScreenshot/rujukan-tt-peringatan.png",
+      "log": ".builder/logs/test-android-rujukan-tt.log",
+      "at": "2026-12-10T18:32:13.105Z"
+    },
+    {
+      "id": "catat-imunisasi@android",
+      "flow": "catat-imunisasi",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/catat-imunisasi/2026-12-11_023116/catat-imunisasi/takeScreenshot/catat-imunisasi-sudah.png",
+      "log": ".builder/logs/test-android-catat-imunisasi.log",
+      "at": "2026-12-10T18:31:41.357Z"
+    }
+  ],
   "issues": [],
-  "updatedAt": "2026-12-10T17:33:13.940Z"
+  "updatedAt": "2026-12-10T18:34:30.102Z"
 }

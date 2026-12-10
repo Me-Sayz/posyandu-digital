@@ -28,3 +28,40 @@
 {"t":"2026-12-10T17:29:41.563Z","stage":"design","level":"info","msg":"PRD & desain disetujui"}
 {"t":"2026-12-10T17:29:41.637Z","stage":"build","level":"info","msg":"Menyalakan emulator Android"}
 {"t":"2026-12-10T17:33:13.939Z","stage":"build","level":"info","msg":"Logika bisnis + 21 unit test lulus"}
+{"t":"2026-12-10T17:36:14.273Z","stage":"build","level":"info","msg":"Database, seed, cadangan + test lulus"}
+{"t":"2026-12-10T17:43:38.991Z","stage":"build","level":"info","msg":"Semua layar ditulis, analyze bersih. Build APK debug"}
+{"t":"2026-12-10T17:55:24.404Z","stage":"build","level":"info","msg":"APK debug terpasang di emulator"}
+{"t":"2026-12-10T17:55:36.649Z","stage":"build","level":"info","msg":"Build gagal: Kotlin incremental cache beda drive (D: vs C:). Perbaikan: kotlin.incremental=false"}
+{"t":"2026-12-10T17:59:05.136Z","stage":"build","level":"info","msg":"APK debug terpasang dan dibuka di emulator"}
+{"t":"2026-12-10T17:59:37.656Z","stage":"build","level":"info","msg":"Tur Maestro: screenshot semua layar"}
+{"t":"2026-12-10T18:19:15.073Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): pass"}
+{"t":"2026-12-10T18:19:15.233Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): pass"}
+{"t":"2026-12-10T18:19:15.389Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): pass"}
+{"t":"2026-12-10T18:19:15.542Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): pass"}
+{"t":"2026-12-10T18:19:15.623Z","stage":"build","level":"info","msg":"Bug ditemukan E2E: resource-id basi di daftar yang berubah urutan; diperbaiki dengan KeyedSubtree di TestId"}
+{"t":"2026-12-10T18:19:15.706Z","stage":"build","level":"info","msg":"Build APK release"}
+{"t":"2026-12-10T18:21:39.745Z","stage":"build","level":"info","msg":"Hasil baru: APK Android (release)"}
+{"t":"2026-12-10T18:21:39.838Z","stage":"build","level":"info","msg":"Hasil baru: APK Android (debug, diuji di emulator)"}
+{"t":"2026-12-10T18:22:11.656Z","stage":"build","level":"info","msg":"Menunggu persetujuan: cek tab Desain vs Hasil"}
+{"t":"2026-12-10T18:23:06.835Z","stage":"build","level":"info","msg":"Bangun Produk: done"}
+{"t":"2026-12-10T18:23:06.923Z","stage":"promo","level":"info","msg":"Menulis copy promosi"}
+{"t":"2026-12-10T18:28:09.852Z","stage":"promo","level":"info","msg":"Render flyer A5"}
+{"t":"2026-12-10T18:29:24.274Z","stage":"promo","level":"info","msg":"Render brosur dan post"}
+{"t":"2026-12-10T18:30:32.437Z","stage":"build","level":"info","msg":"Screenshot beranda diambil ulang (tur sebelumnya menangkap layar loading)"}
+{"t":"2026-12-10T18:31:13.149Z","stage":"build","level":"info","msg":"Hasil baru: Copy promosi"}
+{"t":"2026-12-10T18:31:13.227Z","stage":"build","level":"info","msg":"Hasil baru: Flyer A5 (PDF)"}
+{"t":"2026-12-10T18:31:13.302Z","stage":"build","level":"info","msg":"Hasil baru: Brosur trifold (PDF)"}
+{"t":"2026-12-10T18:31:13.379Z","stage":"build","level":"info","msg":"Hasil baru: Post media sosial 1080"}
+{"t":"2026-12-10T18:31:13.455Z","stage":"promo","level":"info","msg":"Bahan Promosi: done"}
+{"t":"2026-12-10T18:31:13.530Z","stage":"test","level":"info","msg":"Menjalankan ulang 4 flow E2E di Android"}
+{"t":"2026-12-10T18:31:13.864Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): running"}
+{"t":"2026-12-10T18:31:41.358Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): pass"}
+{"t":"2026-12-10T18:31:41.649Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): running"}
+{"t":"2026-12-10T18:32:13.106Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): pass"}
+{"t":"2026-12-10T18:32:13.390Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): running"}
+{"t":"2026-12-10T18:33:29.338Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): pass"}
+{"t":"2026-12-10T18:33:29.622Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): running"}
+{"t":"2026-12-10T18:34:01.820Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): pass"}
+{"t":"2026-12-10T18:34:08.476Z","stage":"test","level":"info","msg":"E2E Testing: done"}
+{"t":"2026-12-10T18:34:08.557Z","stage":"fix","level":"info","msg":"Fix Issue: skipped"}
+{"t":"2026-12-10T18:34:30.101Z","stage":"fix","level":"info","msg":"Hasil baru: Laporan akhir"}
