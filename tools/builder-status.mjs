@@ -78,6 +78,12 @@ switch (cmd) {
     log(cur(), `Hasil baru: ${title}`);
     break;
   }
+  case 'unoutput': { // unoutput <type> <title>
+    const [type, title] = a;
+    s.outputs = s.outputs.filter((o) => !(o.type === type && o.title === title));
+    log(cur(), `Hasil dihapus: ${title}`);
+    break;
+  }
   case 'test': { // test <flow> <platform> <pass|fail|running> [screenshot] [log]
     const [flow, platform, status, screenshot = '', logPath = ''] = a;
     const id = `${flow}@${platform}`;
@@ -102,7 +108,7 @@ switch (cmd) {
     break;
   }
   default:
-    console.error('Perintah: init | stage | event | log | platforms | output | test | issue | attempt');
+    console.error('Perintah: init | stage | event | log | platforms | output | unoutput | test | issue | attempt');
     process.exit(1);
 }
 save(s);

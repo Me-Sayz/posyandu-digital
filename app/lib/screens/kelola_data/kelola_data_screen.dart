@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../data/backup.dart';
+import '../../data/database_helper.dart';
 import '../../providers.dart';
 import '../../theme.dart';
 import '../../widgets/format.dart';
@@ -243,14 +244,17 @@ class _KelolaDataScreenState extends ConsumerState<KelolaDataScreen> {
                     ]),
                   ),
           ),
-          const SizedBox(height: 20),
-          TombolBesar(
-            id: 'tombol-muat-contoh',
-            label: 'Muat ulang data contoh',
-            ikon: Icons.restart_alt,
-            gaya: GayaTombol.garis,
-            onPressed: _muatUlangContoh,
-          ),
+          // Versi kosong tidak menawarkan data contoh, supaya data asli tidak tertimpa.
+          if (DatabaseHelper.adaDataContoh) ...[
+            const SizedBox(height: 20),
+            TombolBesar(
+              id: 'tombol-muat-contoh',
+              label: 'Muat ulang data contoh',
+              ikon: Icons.restart_alt,
+              gaya: GayaTombol.garis,
+              onPressed: _muatUlangContoh,
+            ),
+          ],
         ]),
       ),
     );

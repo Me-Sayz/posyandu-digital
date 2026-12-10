@@ -5,6 +5,7 @@ import 'screens/balita/daftar_balita_screen.dart';
 import 'screens/balita/detail_balita_screen.dart';
 import 'screens/balita/form_balita_screen.dart';
 import 'screens/balita/form_orang_tua_screen.dart';
+import 'screens/balita/profil_orang_tua_screen.dart';
 import 'screens/dashboard/beranda_screen.dart';
 import 'screens/imunisasi/jadwal_imunisasi_screen.dart';
 import 'screens/imunisasi/pengingat_imunisasi_screen.dart';
@@ -37,10 +38,17 @@ final router = GoRouter(
         tabAwal: int.tryParse(s.uri.queryParameters['tab'] ?? '') ?? 0,
       ),
     ),
-    // /form-balita (tambah) atau /form-balita?id=3 (ubah)
+    // /form-balita (tambah), /form-balita?ortu=2 (tambah anak untuk orang tua 2), /form-balita?id=3 (ubah)
     GoRoute(
       path: '/form-balita',
-      builder: (_, s) => FormBalitaScreen(balitaId: int.tryParse(s.uri.queryParameters['id'] ?? '')),
+      builder: (_, s) => FormBalitaScreen(
+        balitaId: int.tryParse(s.uri.queryParameters['id'] ?? ''),
+        orangTuaAwal: int.tryParse(s.uri.queryParameters['ortu'] ?? ''),
+      ),
+    ),
+    GoRoute(
+      path: '/orang-tua/:id',
+      builder: (_, s) => ProfilOrangTuaScreen(orangTuaId: int.parse(s.pathParameters['id']!)),
     ),
     GoRoute(
       path: '/form-orang-tua',

@@ -102,7 +102,12 @@ class _TabBalitaState extends ConsumerState<_TabBalita> {
               ]),
               const SizedBox(height: 14),
               if (daftar.isEmpty)
-                const TeksKosong('Tidak ada balita yang cocok.', ikon: Icons.child_care)
+                TeksKosong(
+                  d.semua.isEmpty
+                      ? 'Belum ada data balita.\nKetuk "Tambah balita" untuk mulai.'
+                      : 'Tidak ada balita yang cocok.',
+                  ikon: Icons.child_care,
+                )
               else
                 for (final info in daftar) ...[
                   ItemBalita(info: info, onTap: () => context.push('/detail/${info.balita.id}')),

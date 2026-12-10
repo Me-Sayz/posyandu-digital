@@ -7,7 +7,7 @@ import '../../theme.dart';
 import '../../widgets/test_id.dart';
 import '../../widgets/umum.dart';
 
-/// Tab "Orang Tua": nama ibu/ayah, alamat, jumlah anak.
+/// Tab "Orang Tua": nama ibu/ayah, alamat, nama anak. Ketuk untuk membuka profil.
 class DaftarOrangTuaTab extends ConsumerStatefulWidget {
   const DaftarOrangTuaTab({super.key});
   @override
@@ -16,6 +16,9 @@ class DaftarOrangTuaTab extends ConsumerStatefulWidget {
 
 class _DaftarOrangTuaTabState extends ConsumerState<DaftarOrangTuaTab> {
   String _cari = '';
+
+  /// "Belum ada anak" / "Anak: Rizky Pratama, Nadia Zahra".
+  static String _teksAnak(List<String> nama) => nama.isEmpty ? 'Belum ada anak' : 'Anak: ${nama.join(', ')}';
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +59,7 @@ class _DaftarOrangTuaTabState extends ConsumerState<DaftarOrangTuaTab> {
                   child: Card(
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
-                      onTap: () => context.push('/form-orang-tua?id=${o.id}'),
+                      onTap: () => context.push('/orang-tua/${o.id}'),
                       child: Padding(
                         padding: const EdgeInsets.all(14),
                         child: Row(children: [
@@ -75,7 +78,7 @@ class _DaftarOrangTuaTabState extends ConsumerState<DaftarOrangTuaTab> {
                               if (o.alamat.isNotEmpty)
                                 Text(o.alamat, style: const TextStyle(fontSize: 17, color: Warna.teks2)),
                               const SizedBox(height: 4),
-                              Text('${d.jumlahAnak(o.id!)} anak',
+                              Text(_teksAnak(d.namaAnak(o.id!)),
                                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Warna.primerGelap)),
                             ]),
                           ),

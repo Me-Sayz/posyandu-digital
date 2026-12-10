@@ -42,6 +42,12 @@ class InfoBalita {
 
   bool get adaImunisasiTerlambat => vaksinTerlambat.isNotEmpty;
 
+  /// Vaksin yang sudah waktunya diberikan (jatuh tempo, belum lewat batas terlambat).
+  List<VaksinBalita> get vaksinJatuhTempo =>
+      vaksin.where((v) => v.status == StatusImunisasi.jatuhTempo).toList();
+
+  bool get adaImunisasiJatuhTempo => vaksinJatuhTempo.isNotEmpty;
+
   HasilTimbang? get timbanganTerakhir => riwayat.isEmpty ? null : riwayat.last;
 
   /// Timbangan pada bulan kalender yang sama dengan hari ini (jika ada).
@@ -118,9 +124,14 @@ class DataPosyandu {
 
   List<InfoBalita> get perluRujukan => semua.where((i) => i.perluRujukan).toList();
   List<InfoBalita> get imunisasiTerlambat => semua.where((i) => i.adaImunisasiTerlambat).toList();
+  List<InfoBalita> get imunisasiJatuhTempo => semua.where((i) => i.adaImunisasiJatuhTempo).toList();
   int get jumlahDitimbangBulanIni => semua.where((i) => i.sudahDitimbangBulanIni).length;
 
   int jumlahAnak(int orangTuaId) => balita.where((b) => b.orangTuaId == orangTuaId).length;
+
+  /// Nama anak-anak seorang orang tua, urut abjad.
+  List<String> namaAnak(int orangTuaId) =>
+      (balita.where((b) => b.orangTuaId == orangTuaId).map((b) => b.nama).toList()..sort());
 
   OrangTua? orangTuaById(int id) {
     for (final o in orangTua) {

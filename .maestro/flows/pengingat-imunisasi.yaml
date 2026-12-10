@@ -1,0 +1,28 @@
+# Pengingat Imunisasi: menampilkan yang TERLAMBAT dan yang SUDAH WAKTUNYA (jatuh tempo).
+appId: id.posyandu.posyandu_digital
+name: pengingat-imunisasi
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: { id: "kartu-rujukan" }
+    timeout: 20000
+- tapOn: { id: "menu-imunisasi" }
+- assertVisible: "Pengingat Imunisasi"
+- assertVisible: "Terlambat · 1 balita"
+- assertVisible: { id: "pengingat-bima" }
+- scrollUntilVisible:
+    element: { id: "bagian-jatuh-tempo" }
+- assertVisible: "Sudah waktunya · 2 balita"
+- scrollUntilVisible:
+    element: { id: "tempo-kenzo" }
+- assertVisible: "(?s).*Kenzo Wijaya.*DPT-HB-Hib 3.*Polio 4.*IPV.*"
+- takeScreenshot: pengingat-jatuh-tempo
+
+# Ketuk kartu -> Detail Balita tab Imunisasi
+- tapOn: { id: "tempo-kenzo" }
+- assertVisible:
+    id: "detail-nama"
+    text: "Kenzo Wijaya"
+- scrollUntilVisible:
+    element: "(?s).*Jatuh tempo.*"

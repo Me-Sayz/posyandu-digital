@@ -6,7 +6,10 @@ import 'seed.dart';
 /// Membuka database SQLite lokal dan membuat tabel saat pertama kali dipakai.
 /// Semua data hanya ada di HP ini (offline, tanpa server).
 class DatabaseHelper {
-  DatabaseHelper({this.namaFile = 'posyandu.db', this.factory, this.isiDataContoh = true});
+  DatabaseHelper({this.namaFile = 'posyandu.db', this.factory, this.isiDataContoh = adaDataContoh});
+
+  /// Saklar build: `--dart-define=DATA_CONTOH=false` membuat versi kosong (untuk dipakai sungguhan).
+  static const adaDataContoh = bool.fromEnvironment('DATA_CONTOH', defaultValue: true);
 
   final String namaFile;
 

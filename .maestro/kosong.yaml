@@ -1,0 +1,59 @@
+# Cek versi KOSONG (id.posyandu.posyandu_digital.kosong): mulai tanpa data,
+# tidak ada tombol data contoh, dan balita pertama bisa ditambahkan.
+# Jalankan: maestro --device emulator-5554 test .maestro/kosong.yaml
+appId: id.posyandu.posyandu_digital.kosong
+name: kosong
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: { id: "kartu-rujukan" }
+    timeout: 20000
+- assertVisible: "(?s).*Ditimbang bulan ini.*0 dari 0.*"
+- tapOn: { id: "tombol-kelola-data" }
+- assertVisible: "Kelola Data"
+- assertNotVisible: { id: "tombol-muat-contoh" }
+- takeScreenshot: kosong-kelola
+- back
+- tapOn: { id: "menu-balita" }
+- assertVisible: "(?s).*Belum ada data balita.*"
+- takeScreenshot: kosong-balita
+
+# Langkah sama dengan flows/tambah-balita.yaml (appId berbeda, jadi disalin)
+# Tambah orang tua
+- tapOn: { id: "tab-orang-tua" }
+- tapOn: { id: "tombol-tambah-orang-tua" }
+- tapOn: { id: "isian-nama-ibu" }
+- inputText: "Ratna Dewi"
+- tapOn: { id: "isian-nama-ayah" }
+- inputText: "Hendra Gunawan"
+- tapOn: { id: "isian-alamat" }
+- inputText: "Jl. Cempaka No. 7"
+- tapOn: { id: "isian-no-hp" }
+- inputText: "081211112222"
+- hideKeyboard
+- tapOn: { id: "tombol-simpan-orang-tua" }
+- assertVisible: "Data orang tua tersimpan."
+- assertVisible: { id: "ortu-ratna" }
+
+# Tambah balita untuk orang tua tersebut
+- tapOn: { id: "tab-balita" }
+# Tunggu pesan (8 detik) hilang supaya tombol tambah tidak sedang bergeser
+- extendedWaitUntil:
+    notVisible: "Data orang tua tersimpan."
+    timeout: 15000
+- tapOn: { id: "tombol-tambah-balita" }
+- tapOn: { id: "pilih-orang-tua" }
+- tapOn: "Ratna Dewi / Hendra Gunawan"
+- tapOn: { id: "isian-nama-balita" }
+- inputText: "Putri Ayu"
+- hideKeyboard
+- tapOn: { id: "pilih-perempuan" }
+- tapOn: { id: "pilih-tanggal-lahir" }
+- tapOn: "Pilih"
+- tapOn: { id: "tombol-simpan-balita" }
+- assertVisible:
+    id: "detail-nama"
+    text: "Putri Ayu"
+- assertVisible: "(?s).*Perempuan.*0 bulan.*Ibu Ratna Dewi.*"
+- takeScreenshot: tambah-balita-selesai

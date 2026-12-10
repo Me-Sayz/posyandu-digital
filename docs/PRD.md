@@ -45,7 +45,8 @@ Dari dosen (bukan standar medis):
 | beranda | Beranda | Ringkasan hari ini | Tanggal, 3 KartuRingkasan (rujukan merah, imunisasi terlambat oranye, ditimbang abu), TombolBesar "Mulai penimbangan", ikon Kelola Data | Kartu → Perlu Rujukan / Pengingat / Timbang; ikon → Kelola Data |
 | daftar-balita | Daftar Balita | Cari & filter balita | Tab "Balita \| Orang Tua", kolom cari, chip filter (Semua/Perlu Rujukan/Imunisasi Terlambat), item balita + badge, FAB "Tambah balita" | Item → Detail Balita |
 | form-balita | Tambah/Edit Balita | Input data anak | Dropdown orang tua + "Tambah orang tua baru", nama, 2 tombol besar L/P, date picker tanggal lahir, tombol Simpan | Simpan → Detail Balita |
-| daftar-orangtua | Daftar Orang Tua | Lihat keluarga | Kartu: nama ibu/ayah, alamat, jumlah anak; tombol tambah | Item → Edit Orang Tua |
+| daftar-orangtua | Daftar Orang Tua | Lihat keluarga | Kartu: nama ibu/ayah, alamat, nama anak-anaknya; tombol tambah | Item → Profil Orang Tua |
+| profil-orangtua | Profil Orang Tua | Lihat satu keluarga | Identitas (ibu, ayah, alamat, no HP), daftar anak + badge, "Tambah anak" (orang tua sudah terpilih), "Ubah data orang tua" | Anak → Detail Balita; Ubah → Edit Orang Tua |
 | form-orangtua | Tambah/Edit Orang Tua | Input orang tua | Nama ibu, nama ayah, alamat, no HP (keyboard telepon), Simpan, Hapus (edit) | Kembali |
 | detail-profil | Detail Balita: Profil | Halaman pusat | Header identitas + usia + orang tua + badge; tab Profil/Penimbangan/Imunisasi; Ubah, Hapus | Tab |
 | detail-penimbangan | Detail Balita: Penimbangan | Riwayat & grafik | Grafik garis (titik N hijau, T merah, B abu-abu, sesuai permintaan), riwayat (tanggal, kg, selisih, status kata+kode, tanda rujukan), TombolBesar "Timbang" | Timbang → Form Timbang |
@@ -54,7 +55,7 @@ Dari dosen (bukan standar medis):
 | form-timbang | Input Penimbangan | Catat berat | Nama+usia, tanggal (default hari ini), berat kg huruf besar, pratinjau status langsung, peringatan Perlu Rujukan, Simpan | Simpan → kembali + pesan "Tersimpan. Status: Naik" |
 | perlu-rujukan | Perlu Rujukan | Daftar rujukan | Balita + dua berat terakhir | Item → Detail (tab Penimbangan) |
 | dialog-imunisasi | Dialog Catat Imunisasi | Catat vaksin | Nama vaksin, pemilih tanggal (default hari ini), Batal/Catat | Tutup |
-| pengingat-imunisasi | Pengingat Imunisasi | Vaksin terlambat per balita | Grup per balita: "DPT-HB-Hib 1, terlambat 2 bulan"; link Jadwal Imunisasi | Grup → Detail (tab Imunisasi) |
+| pengingat-imunisasi | Pengingat Imunisasi | Vaksin yang perlu diberikan | Bagian **Terlambat** (merah, "DPT-HB-Hib 1, terlambat 2 bulan") dan **Sudah waktunya** (oranye, jatuh tempo: "IPV, jadwal usia 4 bulan"), dikelompokkan per balita; link Jadwal Imunisasi | Grup → Detail (tab Imunisasi) |
 | kelola-data | Kelola Data | Cadangan & pulihkan | Penjelasan penyimpanan lokal, Cadangkan data, Pulihkan data, daftar Cadangan otomatis (Pulihkan/Bagikan), Muat ulang data contoh | Dialog konfirmasi |
 | jadwal-imunisasi | Jadwal Imunisasi | Master vaksin | Daftar vaksin dan usia jadwal | Kembali |
 

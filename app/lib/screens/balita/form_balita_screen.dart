@@ -13,8 +13,11 @@ import '../../widgets/umum.dart';
 
 /// Tambah (balitaId null) atau ubah data balita.
 class FormBalitaScreen extends ConsumerStatefulWidget {
-  const FormBalitaScreen({super.key, this.balitaId});
+  const FormBalitaScreen({super.key, this.balitaId, this.orangTuaAwal});
   final int? balitaId;
+
+  /// Orang tua yang langsung terpilih saat menambah anak dari Profil Orang Tua.
+  final int? orangTuaAwal;
 
   @override
   ConsumerState<FormBalitaScreen> createState() => _FormBalitaScreenState();
@@ -24,7 +27,7 @@ class _FormBalitaScreenState extends ConsumerState<FormBalitaScreen> {
   static const _tambahOrangTuaBaru = -1;
   final _form = GlobalKey<FormState>();
   final _nama = TextEditingController();
-  int? _orangTuaId;
+  late int? _orangTuaId = widget.orangTuaAwal;
   String? _jk;
   DateTime? _lahir;
   bool _sudahCoba = false;

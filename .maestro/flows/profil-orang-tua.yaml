@@ -1,0 +1,68 @@
+# Profil Orang Tua: daftar menampilkan nama anak, profil berisi anak-anaknya,
+# "Tambah anak" langsung memilih orang tua tsb, dan "Ubah data" membuka form.
+appId: id.posyandu.posyandu_digital
+name: profil-orang-tua
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: { id: "kartu-rujukan" }
+    timeout: 20000
+- tapOn: { id: "menu-balita" }
+- tapOn: { id: "tab-orang-tua" }
+- scrollUntilVisible:
+    element: { id: "ortu-siti" }
+    centerElement: true
+- assertVisible: "(?s).*Siti Aminah.*Anak: Nadia Zahra, Rizky Pratama.*"
+- takeScreenshot: daftar-orangtua-anak
+
+# Ketuk orang tua -> profil (bukan langsung form ubah)
+- tapOn: { id: "ortu-siti" }
+- assertVisible:
+    id: "profil-ortu-nama"
+    text: "Ibu Siti Aminah"
+- assertVisible: "2 anak terdaftar"
+- assertVisible: { id: "anak-nadia" }
+- assertVisible: { id: "anak-rizky" }
+- takeScreenshot: profil-orang-tua
+
+# Ketuk anak -> Detail Balita, lalu kembali
+- tapOn: { id: "anak-nadia" }
+- assertVisible:
+    id: "detail-nama"
+    text: "Nadia Zahra"
+- back
+
+# Tambah anak: orang tua sudah terpilih
+- scrollUntilVisible:
+    element: { id: "tombol-tambah-anak" }
+- tapOn: { id: "tombol-tambah-anak" }
+- assertVisible: "(?s).*Siti Aminah.*"
+- tapOn: { id: "isian-nama-balita" }
+- inputText: "Dimas Pratama"
+- hideKeyboard
+- tapOn: { id: "pilih-laki-laki" }
+- tapOn: { id: "pilih-tanggal-lahir" }
+- tapOn: "Pilih"
+- tapOn: { id: "tombol-simpan-balita" }
+- assertVisible:
+    id: "detail-nama"
+    text: "Dimas Pratama"
+- assertVisible: "(?s).*Laki-laki.*Ibu Siti Aminah.*"
+- back
+
+# Kembali ke profil: anak baru ikut tampil
+- assertVisible: "3 anak terdaftar"
+- scrollUntilVisible:
+    element: { id: "anak-dimas" }
+
+# Ubah data membuka form orang tua
+- scrollUntilVisible:
+    element: { id: "tombol-ubah-orang-tua" }
+- tapOn: { id: "tombol-ubah-orang-tua" }
+- assertVisible: { id: "tombol-simpan-orang-tua" }
+- back
+- assertVisible:
+    id: "profil-ortu-nama"
+    text: "Ibu Siti Aminah"
+- takeScreenshot: profil-orang-tua-selesai

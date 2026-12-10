@@ -4,6 +4,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Varian build: tanpa argumen = versi DEMO (berisi data contoh, dipakai tes E2E).
+// `flutter build apk --android-project-arg=varian=kosong --dart-define=DATA_CONTOH=false`
+// = versi KOSONG untuk dipakai sungguhan. Id berbeda, jadi keduanya bisa terpasang bersamaan.
+val varianKosong = (project.findProperty("varian") as String?) == "kosong"
+
 android {
     namespace = "id.posyandu.posyandu_digital"
     compileSdk = flutter.compileSdkVersion
@@ -17,6 +22,8 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "id.posyandu.posyandu_digital"
+        if (varianKosong) applicationIdSuffix = ".kosong"
+        manifestPlaceholders["appLabel"] = if (varianKosong) "Posyandu Digital" else "Posyandu Demo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

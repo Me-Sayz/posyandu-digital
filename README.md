@@ -159,10 +159,15 @@ flutter test         # semua unit test & widget test
 ```
 Membangun APK:
 ```bash
-flutter build apk --debug
-flutter build apk --release   # ditandatangani debug key: bisa dipasang langsung, bukan untuk Play Store
+# Versi DEMO (berisi 6 balita contoh, nama app "Posyandu Demo")
+flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64
+# Versi KOSONG (untuk dipakai sungguhan, nama app "Posyandu Digital")
+flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 \
+  --android-project-arg=varian=kosong --dart-define=DATA_CONTOH=false
 ```
-Pasang APK ke HP: `adb install -r app-release.apk`, atau kirim file APK ke HP lalu buka (izinkan "instal dari sumber tidak dikenal").
+Hasil `app-arm64-v8a-release.apk` (±19 MB) untuk HP modern, `app-armeabi-v7a-release.apk` (±16 MB) untuk HP Android lama 32-bit. Keduanya ditandatangani debug key: bisa dipasang langsung, bukan untuk Play Store. Versi Demo dan Kosong punya id aplikasi berbeda, jadi bisa terpasang bersamaan.
+
+Pasang APK ke HP: `adb install -r <file>.apk`, atau kirim file APK ke HP (WhatsApp: lampiran Dokumen) lalu buka (izinkan "instal dari sumber tidak dikenal").
 
 ## Pengujian
 **Unit test & widget test** (`flutter test`, folder `app/test/`), dengan nama test berbahasa Indonesia:

@@ -25,7 +25,14 @@ Dashboard: http://localhost:4000 (pm2 `builder-posyandu-digital`)
 
 ## Hasil build
 - `flutter analyze`: bersih. `flutter test`: 46 test lulus (aturan bisnis 1–14, cadangan 15–18, tampilan huruf 1× & 2×).
-- `dist/posyandu-digital-1.0.0-release.apk` (54 MB, ditandatangani debug key, untuk sideload) dan `dist/posyandu-digital-1.0.0-debug.apk`.
+- Dua varian APK (Android 7.0+, ditandatangani debug key, untuk sideload):
+  | File di `dist/` | Isi | Nama di HP | Id aplikasi |
+  |---|---|---|---|
+  | `posyandu-digital-1.0.0-demo.apk` (arm64, ±19 MB) | 6 balita contoh | Posyandu Demo | `id.posyandu.posyandu_digital` |
+  | `posyandu-digital-1.0.0-kosong.apk` (arm64, ±19 MB) | kosong, tanpa tombol data contoh | Posyandu Digital | `id.posyandu.posyandu_digital.kosong` |
+  | `*-arm32.apk` (±16 MB) | sama, untuk HP lama 32-bit | | |
+  Saklar: `--dart-define=DATA_CONTOH=false` (isi awal) dan `--android-project-arg=varian=kosong` (id + nama). Perintah lengkap di README.
+  Ukuran turun dari 54 MB (APK universal) karena per ABI dan tanpa x86_64 (khusus emulator).
 - Tur Maestro `.maestro/tour.yaml`: 15 layar → `.builder/artifacts/build/android/<id>.png` (tab Desain vs Hasil). Tur kini menunggu `kartu-rujukan` sebelum memotret Beranda (sebelumnya tertangkap layar loading).
 ## Hasil tes E2E (Android, emulator-5554)
 | Flow | Hasil |
@@ -34,6 +41,9 @@ Dashboard: http://localhost:4000 (pm2 `builder-posyandu-digital`)
 | timbang-naik | lulus |
 | rujukan-tt | lulus |
 | catat-imunisasi | lulus |
+| profil-orang-tua | lulus |
+| pengingat-imunisasi | lulus |
+| kosong (versi kosong) | lulus |
 
 Jalankan ulang: `bash tools/run-e2e.sh` (log di `.builder/logs/test-android-<flow>.log`). iOS: kode siap, belum diuji (tidak ada Mac), lihat docs/IOS_SETUP.md.
 
@@ -43,8 +53,8 @@ Jalankan ulang: `bash tools/run-e2e.sh` (log di `.builder/logs/test-android-<flo
 - Sumber HTML: `flyer-a5.html`, `brosur-trifold.html`, `post-1080.html`, gaya bersama `promo.css`, screenshot asli di `img/`.
 
 ## Cara memasang APK
-- Lewat kabel: `adb install -r dist/posyandu-digital-1.0.0-release.apk`.
-- Tanpa kabel: kirim file APK ke HP Android (WhatsApp/Drive), buka, izinkan "pasang dari sumber ini", lalu Pasang.
+- Lewat kabel: `adb install -r dist/posyandu-digital-1.0.0-demo.apk` (atau `-kosong.apk`).
+- Tanpa kabel: kirim file APK ke HP Android (WhatsApp: lampiran Dokumen, atau Drive), buka, izinkan "pasang dari sumber ini", lalu Pasang.
 - APK ditandatangani debug key: cocok untuk uji coba, bukan untuk Play Store.
 
 ## Issue tersisa
@@ -54,6 +64,12 @@ Tidak ada.
 - Halaman Detail, Form, Perlu Rujukan, Jadwal, Kelola Data terbuka tanpa navigasi bawah (halaman tumpuk dengan tombol kembali).
 - Daftar Balita diurutkan: Perlu Rujukan dulu, lalu Imunisasi Terlambat, lalu abjad.
 - Bug ditemukan E2E dan diperbaiki: `resource-id` basi saat baris daftar berubah urutan → `TestId` memakai `KeyedSubtree`.
+
+## Revisi 11 Desember 2026 (permintaan user)
+- **Profil Orang Tua** (layar baru, `/orang-tua/:id`): ketuk orang tua membuka profil (bukan langsung form ubah). Isi: identitas, daftar anak (ketuk → Detail Balita), tombol "Tambah anak" (orang tua sudah terpilih) dan "Ubah data orang tua". Daftar Orang Tua kini menulis nama anak-anaknya.
+- **Pengingat Imunisasi**: selain **Terlambat**, kini ada bagian **Sudah waktunya** (vaksin jatuh tempo, belum lewat 1 bulan dari jadwal).
+- Versi kosong: daftar balita kosong menulis "Belum ada data balita", bukan "Tidak ada balita yang cocok".
+- Belum ada desain HTML untuk Profil Orang Tua (dibangun langsung mengikuti gaya Detail Balita).
 
 ## Dokumen
 README.md, docs/PRD.md, docs/IOS_SETUP.md, docs/LOOM_SCRIPT.md, promo/copy.md.

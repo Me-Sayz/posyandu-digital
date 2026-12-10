@@ -66,3 +66,44 @@
 {"t":"2026-12-10T18:34:08.557Z","stage":"fix","level":"info","msg":"Fix Issue: skipped"}
 {"t":"2026-12-10T18:34:30.101Z","stage":"fix","level":"info","msg":"Hasil baru: Laporan akhir"}
 {"t":"2026-12-10T18:44:53.073Z","stage":"fix","level":"info","msg":"Kode di-push ke GitHub: Me-Sayz/posyandu-digital"}
+{"t":"2026-12-10T18:57:20.183Z","stage":"build","level":"info","msg":"Build 2 varian APK: demo (berisi data) dan kosong, per ABI"}
+{"t":"2026-12-10T19:02:13.033Z","stage":"test","level":"info","msg":"Tes kosong (android): running"}
+{"t":"2026-12-10T19:03:43.665Z","stage":"test","level":"info","msg":"Tes kosong (android): pass"}
+{"t":"2026-12-10T19:07:05.017Z","stage":"test","level":"info","msg":"Tes ulang: 4 flow (Demo) + cek versi kosong"}
+{"t":"2026-12-10T19:07:05.563Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): running"}
+{"t":"2026-12-10T19:07:39.771Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): pass"}
+{"t":"2026-12-10T19:07:40.129Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): running"}
+{"t":"2026-12-10T19:08:16.055Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): pass"}
+{"t":"2026-12-10T19:08:16.387Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): running"}
+{"t":"2026-12-10T19:09:40.706Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): pass"}
+{"t":"2026-12-10T19:09:41.156Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): running"}
+{"t":"2026-12-10T19:10:15.854Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): pass"}
+{"t":"2026-12-10T19:10:16.064Z","stage":"test","level":"info","msg":"Tes kosong (android): running"}
+{"t":"2026-12-10T19:11:47.290Z","stage":"test","level":"info","msg":"Tes kosong (android): pass"}
+{"t":"2026-12-10T19:15:49.077Z","stage":"test","level":"info","msg":"Revisi: profil orang tua + imunisasi sudah waktunya. Tes ulang semua flow"}
+{"t":"2026-12-10T19:15:49.592Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): running"}
+{"t":"2026-12-10T19:16:23.213Z","stage":"test","level":"info","msg":"Tes catat-imunisasi (android): pass"}
+{"t":"2026-12-10T19:16:23.582Z","stage":"test","level":"info","msg":"Tes pengingat-imunisasi (android): running"}
+{"t":"2026-12-10T19:17:06.393Z","stage":"test","level":"error","msg":"Tes pengingat-imunisasi (android): fail"}
+{"t":"2026-12-10T19:17:06.826Z","stage":"test","level":"info","msg":"Tes profil-orang-tua (android): running"}
+{"t":"2026-12-10T19:17:48.015Z","stage":"test","level":"error","msg":"Tes profil-orang-tua (android): fail"}
+{"t":"2026-12-10T19:17:48.340Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): running"}
+{"t":"2026-12-10T19:18:23.212Z","stage":"test","level":"info","msg":"Tes rujukan-tt (android): pass"}
+{"t":"2026-12-10T19:18:23.556Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): running"}
+{"t":"2026-12-10T19:19:44.746Z","stage":"test","level":"info","msg":"Tes tambah-balita (android): pass"}
+{"t":"2026-12-10T19:19:45.070Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): running"}
+{"t":"2026-12-10T19:20:17.577Z","stage":"test","level":"info","msg":"Tes timbang-naik (android): pass"}
+{"t":"2026-12-10T19:20:17.846Z","stage":"test","level":"info","msg":"Tes kosong (android): running"}
+{"t":"2026-12-10T19:21:49.009Z","stage":"test","level":"info","msg":"Tes kosong (android): pass"}
+{"t":"2026-12-10T19:22:09.698Z","stage":"test","level":"info","msg":"Tes profil-orang-tua (android): running"}
+{"t":"2026-12-10T19:23:05.693Z","stage":"test","level":"info","msg":"Tes profil-orang-tua (android): pass"}
+{"t":"2026-12-10T19:23:05.896Z","stage":"test","level":"info","msg":"Tes pengingat-imunisasi (android): running"}
+{"t":"2026-12-10T19:23:34.174Z","stage":"test","level":"info","msg":"Tes pengingat-imunisasi (android): pass"}
+{"t":"2026-12-10T19:23:49.916Z","stage":"test","level":"info","msg":"Hasil baru: APK Android (release)"}
+{"t":"2026-12-10T19:23:59.451Z","stage":"test","level":"info","msg":"Hasil dihapus: APK Android (release)"}
+{"t":"2026-12-10T19:23:59.544Z","stage":"test","level":"info","msg":"Hasil dihapus: APK Android (debug, diuji di emulator)"}
+{"t":"2026-12-10T19:23:59.636Z","stage":"test","level":"info","msg":"Hasil baru: APK Demo (berisi data contoh)"}
+{"t":"2026-12-10T19:23:59.724Z","stage":"test","level":"info","msg":"Hasil baru: APK Kosong (untuk dipakai)"}
+{"t":"2026-12-10T19:23:59.808Z","stage":"test","level":"info","msg":"Hasil baru: APK HP lama 32-bit (demo & kosong)"}
+{"t":"2026-12-10T19:24:04.408Z","stage":"test","level":"info","msg":"Tur 15 layar setelah revisi"}
+{"t":"2026-12-10T19:25:42.242Z","stage":"test","level":"info","msg":"E2E Testing: done"}

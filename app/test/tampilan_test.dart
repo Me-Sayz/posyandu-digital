@@ -12,6 +12,7 @@ import 'package:posyandu_digital/providers.dart';
 import 'package:posyandu_digital/screens/balita/daftar_balita_screen.dart';
 import 'package:posyandu_digital/screens/balita/detail_balita_screen.dart';
 import 'package:posyandu_digital/screens/dashboard/beranda_screen.dart';
+import 'package:posyandu_digital/screens/balita/profil_orang_tua_screen.dart';
 import 'package:posyandu_digital/screens/imunisasi/pengingat_imunisasi_screen.dart';
 import 'package:posyandu_digital/screens/kelola_data/kelola_data_screen.dart';
 import 'package:posyandu_digital/screens/penimbangan/form_penimbangan_screen.dart';
@@ -37,6 +38,18 @@ void main() {
     await repo.muatUlangDataContoh(hariIni);
     data = await repo.muatSemua(hariIni);
     await helper.tutup();
+  });
+
+  test('Data contoh: imunisasi sudah waktunya dan daftar nama anak per orang tua', () {
+    expect(data.imunisasiJatuhTempo.map((i) => i.balita.nama), ['Alya Ramadhani', 'Kenzo Wijaya']);
+    final kenzo = data.imunisasiJatuhTempo.last;
+    expect(kenzo.vaksinJatuhTempo.map((v) => v.jenis.nama), ['DPT-HB-Hib 3', 'Polio 4', 'IPV']);
+    // Satu vaksin tidak pernah muncul di dua daftar sekaligus.
+    for (final i in data.semua) {
+      expect(i.vaksinJatuhTempo.toSet().intersection(i.vaksinTerlambat.toSet()), isEmpty);
+    }
+    final siti = data.orangTua.firstWhere((o) => o.namaIbu == 'Siti Aminah');
+    expect(data.namaAnak(siti.id!), ['Nadia Zahra', 'Rizky Pratama']);
   });
 
   test('Data contoh: 1 perlu rujukan, 1 imunisasi terlambat, 3 dari 6 ditimbang bulan ini', () {
@@ -86,6 +99,8 @@ void main() {
     'Detail Balita (Imunisasi)': () => DetailBalitaScreen(balitaId: rizkyId(), tabAwal: 2),
     'Form Penimbangan': () => FormPenimbanganScreen(balitaId: rizkyId()),
     'Kelola Data': () => const KelolaDataScreen(),
+    'Profil Orang Tua': () => ProfilOrangTuaScreen(
+        orangTuaId: data.orangTua.firstWhere((o) => o.namaIbu == 'Siti Aminah').id!),
   };
 
   for (final skala in [1.0, 2.0]) {
@@ -106,5 +121,22 @@ void main() {
     expect(find.text('Imunisasi terlambat'), findsOneWidget);
     expect(find.text('3 dari 6'), findsOneWidget);
     expect(find.text('Mulai penimbangan'), findsOneWidget);
+  });
+
+  testWidgets('Pengingat Imunisasi menampilkan bagian Terlambat dan Sudah waktunya', (tester) async {
+    await pasang(tester, const PengingatImunisasiScreen(), 1.0);
+    expect(find.text('Terlambat · 1 balita'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Sudah waktunya · 2 balita'), 300);
+    expect(find.text('Sudah waktunya · 2 balita'), findsOneWidget);
+  });
+
+  testWidgets('Profil Orang Tua menampilkan semua anaknya', (tester) async {
+    final siti = data.orangTua.firstWhere((o) => o.namaIbu == 'Siti Aminah');
+    await pasang(tester, ProfilOrangTuaScreen(orangTuaId: siti.id!), 1.0);
+    expect(find.text('Ibu Siti Aminah'), findsOneWidget);
+    expect(find.text('2 anak terdaftar'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Rizky Pratama'), 300);
+    expect(find.text('Nadia Zahra'), findsOneWidget);
+    expect(find.text('Rizky Pratama'), findsOneWidget);
   });
 }

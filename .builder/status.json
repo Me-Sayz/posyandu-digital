@@ -8,10 +8,10 @@
     "prompt": "Posyandu Digital: aplikasi kader posyandu untuk mencatat data balita & orang tua, penimbangan bulanan (status N/T/B, grafik, Perlu Rujukan), dan jadwal/pengingat imunisasi. Flutter + Riverpod + go_router + sqflite (offline). Android diuji, iOS siap kode. Tugas Kelompok 3 Pemrograman Mobile."
   },
   "current": {
-    "stage": "fix",
-    "status": "skipped",
-    "message": "Kode di-push ke GitHub: Me-Sayz/posyandu-digital",
-    "log": ".builder/logs/test-android-timbang-naik.log"
+    "stage": "test",
+    "status": "done",
+    "message": "E2E Testing: done",
+    "log": ".builder/logs/tour-android.log"
   },
   "stages": [
     {
@@ -52,7 +52,7 @@
       "status": "done",
       "progress": 100,
       "startedAt": "2026-12-10T18:31:13.529Z",
-      "endedAt": "2026-12-10T18:34:08.475Z"
+      "endedAt": "2026-12-10T19:25:42.241Z"
     },
     {
       "id": "fix",
@@ -80,18 +80,6 @@
       "title": "Desain UI (15 layar)",
       "url": "design/",
       "at": "2026-12-10T17:25:06.536Z"
-    },
-    {
-      "type": "app",
-      "title": "APK Android (release)",
-      "url": "dist/posyandu-digital-1.0.0-release.apk",
-      "at": "2026-12-10T18:21:39.737Z"
-    },
-    {
-      "type": "app",
-      "title": "APK Android (debug, diuji di emulator)",
-      "url": "dist/posyandu-digital-1.0.0-debug.apk",
-      "at": "2026-12-10T18:21:39.837Z"
     },
     {
       "type": "promo",
@@ -122,6 +110,24 @@
       "title": "Laporan akhir",
       "url": "docs/STATUS.md",
       "at": "2026-12-10T18:34:30.100Z"
+    },
+    {
+      "type": "app",
+      "title": "APK Demo (berisi data contoh)",
+      "url": "dist/posyandu-digital-1.0.0-demo.apk",
+      "at": "2026-12-10T19:23:59.635Z"
+    },
+    {
+      "type": "app",
+      "title": "APK Kosong (untuk dipakai)",
+      "url": "dist/posyandu-digital-1.0.0-kosong.apk",
+      "at": "2026-12-10T19:23:59.723Z"
+    },
+    {
+      "type": "app",
+      "title": "APK HP lama 32-bit (demo & kosong)",
+      "url": "dist/",
+      "at": "2026-12-10T19:23:59.806Z"
     }
   ],
   "tests": [
@@ -130,38 +136,65 @@
       "flow": "tambah-balita",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/tambah-balita/2026-12-11_023215/tambah-balita/takeScreenshot/tambah-balita-selesai.png",
+      "screenshot": ".builder/artifacts/test/android/tambah-balita/2026-12-11_031826/tambah-balita/takeScreenshot/tambah-balita-selesai.png",
       "log": ".builder/logs/test-android-tambah-balita.log",
-      "at": "2026-12-10T18:33:29.333Z"
+      "at": "2026-12-10T19:19:44.745Z"
     },
     {
       "id": "timbang-naik@android",
       "flow": "timbang-naik",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/timbang-naik/2026-12-11_023331/timbang-naik/takeScreenshot/timbang-naik-selesai.png",
+      "screenshot": ".builder/artifacts/test/android/timbang-naik/2026-12-11_031947/timbang-naik/takeScreenshot/timbang-naik-selesai.png",
       "log": ".builder/logs/test-android-timbang-naik.log",
-      "at": "2026-12-10T18:34:01.818Z"
+      "at": "2026-12-10T19:20:17.575Z"
     },
     {
       "id": "rujukan-tt@android",
       "flow": "rujukan-tt",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/rujukan-tt/2026-12-11_023143/rujukan-tt/takeScreenshot/rujukan-tt-peringatan.png",
+      "screenshot": ".builder/artifacts/test/android/rujukan-tt/2026-12-11_031751/rujukan-tt/takeScreenshot/rujukan-tt-peringatan.png",
       "log": ".builder/logs/test-android-rujukan-tt.log",
-      "at": "2026-12-10T18:32:13.105Z"
+      "at": "2026-12-10T19:18:23.211Z"
     },
     {
       "id": "catat-imunisasi@android",
       "flow": "catat-imunisasi",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/catat-imunisasi/2026-12-11_023116/catat-imunisasi/takeScreenshot/catat-imunisasi-sudah.png",
+      "screenshot": ".builder/artifacts/test/android/catat-imunisasi/2026-12-11_031554/catat-imunisasi/takeScreenshot/catat-imunisasi-sudah.png",
       "log": ".builder/logs/test-android-catat-imunisasi.log",
-      "at": "2026-12-10T18:31:41.357Z"
+      "at": "2026-12-10T19:16:23.212Z"
+    },
+    {
+      "id": "kosong@android",
+      "flow": "kosong",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/kosong/2026-12-11_032019/kosong/takeScreenshot/kosong-balita.png",
+      "log": ".builder/logs/test-android-kosong.log",
+      "at": "2026-12-10T19:21:49.008Z"
+    },
+    {
+      "id": "pengingat-imunisasi@android",
+      "flow": "pengingat-imunisasi",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/pengingat-imunisasi/2026-12-11_032308/pengingat-imunisasi/takeScreenshot/pengingat-jatuh-tempo.png",
+      "log": ".builder/logs/test-android-pengingat-imunisasi.log",
+      "at": "2026-12-10T19:23:34.172Z"
+    },
+    {
+      "id": "profil-orang-tua@android",
+      "flow": "profil-orang-tua",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/profil-orang-tua/2026-12-11_032211/profil-orang-tua/takeScreenshot/profil-orang-tua.png",
+      "log": ".builder/logs/test-android-profil-orang-tua.log",
+      "at": "2026-12-10T19:23:05.691Z"
     }
   ],
   "issues": [],
-  "updatedAt": "2026-12-10T18:44:53.074Z"
+  "updatedAt": "2026-12-10T19:25:42.242Z"
 }
