@@ -10,6 +10,8 @@ Tugas kelompok mata kuliah **Pemrograman Mobile**, **Kelompok 3 (Kesehatan)**:
 | Gusti Ngurah Fajar Aditya Darma Putra | Modul 2: Penimbangan bulanan |
 | Moch. Gilang Romadhon | Modul 3: Imunisasi + Kelola Data |
 
+📦 **Unduh APK:** [Release v1.0.0](https://github.com/Me-Sayz/posyandu-digital/releases/tag/v1.0.0) (Android 7.0+, mulai dengan data kosong)
+
 🎥 **Video demo (Loom):** _<tempel link Loom di sini>_
 
 <p>

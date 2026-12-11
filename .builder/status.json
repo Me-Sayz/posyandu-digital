@@ -134,6 +134,12 @@
       "title": "Logo aplikasi",
       "url": "design/logo/logo.svg",
       "at": "2026-12-11T13:15:39.067Z"
+    },
+    {
+      "type": "app",
+      "title": "Rilis GitHub v1.0.0",
+      "url": "https://github.com/Me-Sayz/posyandu-digital/releases/tag/v1.0.0",
+      "at": "2026-12-11T13:20:53.452Z"
     }
   ],
   "tests": [
@@ -202,5 +208,5 @@
     }
   ],
   "issues": [],
-  "updatedAt": "2026-12-11T13:15:39.069Z"
+  "updatedAt": "2026-12-11T13:20:53.454Z"
 }

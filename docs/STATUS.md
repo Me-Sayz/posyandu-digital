@@ -53,6 +53,7 @@ Jalankan ulang: `bash tools/run-e2e.sh` (log di `.builder/logs/test-android-<flo
 - Sumber HTML: `flyer-a5.html`, `brosur-trifold.html`, `post-1080.html`, gaya bersama `promo.css`, screenshot asli di `img/`.
 
 ## Cara memasang APK
+- Rilis publik: https://github.com/Me-Sayz/posyandu-digital/releases/tag/v1.0.0 (hanya versi kosong: `posyandu-digital-1.0.0.apk` arm64 dan `-arm32.apk`). Versi Demo hanya ada di `dist/` lokal.
 - Lewat kabel: `adb install -r dist/posyandu-digital-1.0.0-demo.apk` (atau `-kosong.apk`).
 - Tanpa kabel: kirim file APK ke HP Android (WhatsApp: lampiran Dokumen, atau Drive), buka, izinkan "pasang dari sumber ini", lalu Pasang.
 - APK ditandatangani debug key: cocok untuk uji coba, bukan untuk Play Store.
