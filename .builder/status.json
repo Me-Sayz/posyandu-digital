@@ -128,6 +128,12 @@
       "title": "APK HP lama 32-bit (demo & kosong)",
       "url": "dist/",
       "at": "2026-12-10T19:23:59.806Z"
+    },
+    {
+      "type": "design",
+      "title": "Logo aplikasi",
+      "url": "design/logo/logo.svg",
+      "at": "2026-12-11T13:15:39.067Z"
     }
   ],
   "tests": [
@@ -196,5 +202,5 @@
     }
   ],
   "issues": [],
-  "updatedAt": "2026-12-10T19:25:42.242Z"
+  "updatedAt": "2026-12-11T13:15:39.069Z"
 }

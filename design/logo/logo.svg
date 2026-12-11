@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Ikon lengkap (persegi penuh; sistem operasi yang membulatkan sudut). -->
+  <defs>
+    <radialGradient id="latar" cx="0.3" cy="0.2" r="1">
+      <stop offset="0" stop-color="#14958B"/>
+      <stop offset="0.55" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#115E59"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#latar)"/>
+  <g transform="translate(512 512) scale(1.18) translate(-512 -521)">
+    <path d="M512 248 L716 318 Q732 324 732 341 V520 C732 650 640 746 512 794 C384 746 292 650 292 520 V341 Q292 324 308 318 Z" fill="#0B4F4A" opacity=".35" transform="translate(0 18)"/>
+    <path d="M512 248 L716 318 Q732 324 732 341 V520 C732 650 640 746 512 794 C384 746 292 650 292 520 V341 Q292 324 308 318 Z" fill="#FFFFFF"/>
+    <rect x="470" y="372" width="84" height="232" rx="22" fill="#0F766E"/>
+    <rect x="396" y="446" width="232" height="84" rx="22" fill="#0F766E"/>
+    <polyline points="352,668 440,620 500,650 600,572 672,548" fill="none" stroke="#16A34A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="672" cy="548" r="26" fill="#16A34A"/>
+  </g>
+</svg>

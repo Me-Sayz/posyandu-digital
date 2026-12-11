@@ -65,6 +65,11 @@ Tidak ada.
 - Daftar Balita diurutkan: Perlu Rujukan dulu, lalu Imunisasi Terlambat, lalu abjad.
 - Bug ditemukan E2E dan diperbaiki: `resource-id` basi saat baris daftar berubah urutan → `TestId` memakai `KeyedSubtree`.
 
+## Logo aplikasi
+- Perisai putih + tanda plus + garis berat badan naik, di latar hijau tosca (`#0F766E`).
+- Sumber: `design/logo/logo.svg` (ikon penuh) dan `design/logo/logo-foreground.svg` (lapisan depan ikon adaptif Android), dirender ke PNG 1024.
+- Dipasang dengan `flutter_launcher_icons` (konfigurasi di `app/pubspec.yaml`): ikon Android biasa + adaptif (Android 8+) dan semua ukuran ikon iOS. Buat ulang: `C:\src\flutter\bin\dart run flutter_launcher_icons` dari folder `app/` (pakai dart bawaan Flutter; `dart` di PATH versinya lebih lama).
+
 ## Revisi 11 Desember 2026 (permintaan user)
 - **Profil Orang Tua** (layar baru, `/orang-tua/:id`): ketuk orang tua membuka profil (bukan langsung form ubah). Isi: identitas, daftar anak (ketuk → Detail Balita), tombol "Tambah anak" (orang tua sudah terpilih) dan "Ubah data orang tua". Daftar Orang Tua kini menulis nama anak-anaknya.
 - **Pengingat Imunisasi**: selain **Terlambat**, kini ada bagian **Sudah waktunya** (vaksin jatuh tempo, belum lewat 1 bulan dari jadwal).
